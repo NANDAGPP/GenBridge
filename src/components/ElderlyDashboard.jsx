@@ -368,7 +368,7 @@ export default function ElderlyDashboard({ onStartCallSession }) {
   if (!selectedProfile) {
     return (
       <div className="min-h-screen bg-lansia-bg text-lansia-navy p-6 md:p-12 flex flex-col justify-center items-center">
-        <div className="max-w-4xl w-full text-center bg-white/95 backdrop-blur border border-orange-250/60 rounded-[2rem] p-8 md:p-10 shadow-xl">
+        <div className="ui-card w-full max-w-4xl p-8 text-center md:p-10">
           
           {showRegisterForm ? (
             /* TAMPILAN FORM PENDAFTARAN PROFIL BARU */
@@ -697,8 +697,8 @@ export default function ElderlyDashboard({ onStartCallSession }) {
 
       {/* EDIT PROFILE MODAL */}
       {showEditForm && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-6 text-left">
-          <div className="bg-white border border-orange-200/60 rounded-[2rem] max-w-xl w-full p-8 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-6 text-left">
+          <div className="ui-card relative w-full max-w-xl p-8">
             <button
               onClick={() => {
                 setShowEditForm(false);
@@ -709,7 +709,7 @@ export default function ElderlyDashboard({ onStartCallSession }) {
               <X className="w-6 h-6" />
             </button>
  
-            <h2 className="text-2xl font-black text-slate-800 mb-2 font-display">⚙️ Edit Profil Lansia</h2>
+            <h2 className="mb-2 font-display text-xl font-semibold text-slate-900">Edit Profil Lansia</h2>
             <p className="text-sm font-semibold text-slate-500 mb-6">Ubah data profil aktif Anda di bawah ini:</p>
  
             <form onSubmit={handleEditProfileSubmit} className="space-y-5 text-sm font-bold text-slate-700">

@@ -4,30 +4,23 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
-  /* Lansia — hangat, kontras tinggi */
-  --color-lansia-bg: #FAF8F5;
-  --color-lansia-card: #FFFFFF;
-  --color-lansia-navy: #1C1917;
-  --color-lansia-primary: #C2410C;
-  --color-lansia-primary-hover: #9A3412;
+  --color-lansia-bg: #FFFDF6;
+  --color-lansia-card: #FDF6E2;
+  --color-lansia-navy: #0F172A;
+  --color-lansia-primary: #E05A26;
+  --color-lansia-primary-hover: #C2410E;
   --color-lansia-green: #166534;
   --color-lansia-green-hover: #14532D;
   --color-lansia-red: #991B1B;
   --color-lansia-red-hover: #7F1D1D;
 
-  /* Relawan — biru institusional, bukan ungu generik */
   --color-relawan-bg: #F8FAFC;
   --color-relawan-card: #FFFFFF;
-  --color-relawan-primary: #1E3A5F;
-  --color-relawan-primary-hover: #152A45;
-  --color-relawan-accent: #0F766E;
+  --color-relawan-primary: #4F46E5;
+  --color-relawan-primary-hover: #4338CA;
+  --color-relawan-accent: #0D9488;
   --color-relawan-text: #1E293B;
   --color-relawan-muted: #64748B;
-
-  --radius-card: 1rem;
-  --radius-button: 0.625rem;
-  --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.06);
-  --shadow-card-hover: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.04);
 }
 
 :root {
@@ -39,47 +32,130 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ——— Komponen desain konsisten ——— */
+@keyframes ripple {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+@keyframes float-slow-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6vw, 8vh) scale(1.12); }
+  66% { transform: translate(-4vw, 12vh) scale(0.93); }
+}
+
+@keyframes float-slow-2 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-7vw, -10vh) scale(1.18); }
+}
+
+@keyframes float-slow-3 {
+  0%, 100% { transform: translate(0, 0) scale(0.95); }
+  40% { transform: translate(8vw, -6vh) scale(1.08); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loading-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-ripple { animation: ripple 3s infinite ease-in-out; }
+.animate-float-1 { animation: float-slow-1 22s infinite ease-in-out; }
+.animate-float-2 { animation: float-slow-2 28s infinite ease-in-out; }
+.animate-float-3 { animation: float-slow-3 25s infinite ease-in-out; }
+.animate-float-gentle { animation: float-gentle 6s infinite ease-in-out; }
+.animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
+.animate-progress { animation: loading-progress 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+.bg-grad-lansia { background-color: var(--color-lansia-primary); }
+.bg-grad-relawan { background-color: var(--color-relawan-primary); }
+.bg-grad-curhat { background-color: var(--color-relawan-accent); }
+.text-grad-lansia { color: var(--color-lansia-primary); }
+.text-grad-relawan { color: var(--color-relawan-primary); }
+.text-grad-curhat { color: var(--color-relawan-accent); }
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(79, 70, 229, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ——— Utilitas layout & komponen (gaya asli GenBridge) ——— */
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-relawan-bg);
+  font-family: var(--font-sans);
+}
+
+.page-section {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3rem 1.5rem;
+  flex-grow: 1;
+}
+
+@media (min-width: 768px) {
+  .page-section {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
 
 .section-eyebrow {
   display: inline-block;
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-relawan-primary);
-  background: rgb(30 58 95 / 0.06);
-  border: 1px solid rgb(30 58 95 / 0.12);
-  padding: 0.375rem 0.75rem;
+  background: rgb(79 70 229 / 0.08);
+  border: 1px solid rgb(79 70 229 / 0.18);
+  padding: 0.4rem 0.9rem;
   border-radius: 9999px;
 }
 
 .ui-card {
-  background: #fff;
-  border: 1px solid #E2E8F0;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(226 232 240 / 0.8);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 24px -4px rgb(15 23 42 / 0.08), 0 2px 8px -2px rgb(15 23 42 / 0.04);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
 }
 
 .ui-card:hover {
-  box-shadow: var(--shadow-card-hover);
-}
-
-.ui-card-interactive {
-  cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.2s ease;
-}
-
-.ui-card-interactive[data-selected="true"],
-.ui-card-interactive.is-selected {
-  border-color: var(--color-relawan-primary);
-  background: rgb(30 58 95 / 0.03);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: 0 12px 32px -8px rgb(79 70 229 / 0.12), 0 4px 12px -4px rgb(15 23 42 / 0.06);
 }
 
 .btn {
@@ -87,26 +163,31 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.875rem;
   line-height: 1.25rem;
   padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-button);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
 }
 
 .btn-primary {
   background-color: var(--color-relawan-primary);
   color: #fff;
+  box-shadow: 0 4px 14px -2px rgb(79 70 229 / 0.35);
 }
 
 .btn-primary:hover {
   background-color: var(--color-relawan-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -2px rgb(79 70 229 / 0.4);
 }
 
 .btn-lansia {
   background-color: var(--color-lansia-primary);
   color: #fff;
+  box-shadow: 0 4px 14px -2px rgb(224 90 38 / 0.35);
 }
 
 .btn-lansia:hover {
@@ -116,12 +197,12 @@ body {
 .btn-secondary {
   background: #fff;
   color: var(--color-relawan-text);
-  border: 1px solid #CBD5E1;
+  border: 1px solid #cbd5e1;
 }
 
 .btn-secondary:hover {
-  background: #F8FAFC;
-  border-color: #94A3B8;
+  background: #f8fafc;
+  border-color: #94a3b8;
 }
 
 .icon-box {
@@ -131,115 +212,79 @@ body {
   flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 0.625rem;
-  background: rgb(30 58 95 / 0.06);
+  border-radius: 0.75rem;
+  background: rgb(79 70 229 / 0.08);
   color: var(--color-relawan-primary);
+  border: 1px solid rgb(79 70 229 / 0.12);
 }
 
 .icon-box-warm {
-  background: rgb(194 65 12 / 0.08);
+  background: rgb(224 90 38 / 0.1);
   color: var(--color-lansia-primary);
-}
-
-/* Alias warna lama */
-.bg-grad-lansia { background-color: var(--color-lansia-primary); }
-.bg-grad-relawan { background-color: var(--color-relawan-primary); }
-.bg-grad-curhat { background-color: var(--color-relawan-accent); }
-.text-grad-lansia { color: var(--color-lansia-primary); }
-.text-grad-relawan { color: var(--color-relawan-primary); }
-.text-grad-curhat { color: var(--color-relawan-accent); }
-
-/* Animasi — hanya yang fungsional */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.35s ease-out forwards;
-}
-
-@keyframes loading-progress {
-  0% { width: 0%; }
-  100% { width: 100%; }
-}
-
-.animate-progress {
-  animation: loading-progress 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in,
-  .animate-progress {
-    animation: none;
-  }
-}
-
-/* Layout halaman dalam */
-.page-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: #f8fafc;
-}
-
-.page-section {
-  width: 100%;
-  max-width: 80rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 3rem 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .page-section {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
+  border-color: rgb(224 90 38 / 0.15);
 }
 
 .input-field {
   width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid #e2e8f0;
-  background: #fff;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(226 232 240 / 0.9);
+  background: rgb(248 250 252 / 0.8);
   padding: 0.625rem 1rem;
   font-size: 0.875rem;
+  font-weight: 500;
   color: #0f172a;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .input-field:focus {
   outline: none;
-  border-color: rgb(30 58 95 / 0.4);
-  box-shadow: 0 0 0 3px rgb(30 58 95 / 0.12);
+  border-color: rgb(79 70 229 / 0.45);
+  box-shadow: 0 0 0 3px rgb(79 70 229 / 0.12);
+  background: #fff;
 }
 
 .tab-group {
   display: flex;
   gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 0.625rem;
+  padding: 0.35rem;
+  border-radius: 0.875rem;
   border: 1px solid #e2e8f0;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
 }
 
 .tab-btn {
   flex: 1;
   padding: 0.625rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: #64748b;
   transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
 }
 
 .tab-btn[data-active="true"] {
   background: var(--color-relawan-primary);
   color: #fff;
+  box-shadow: 0 2px 8px -2px rgb(79 70 229 / 0.4);
 }
 
 .tab-btn-warm[data-active="true"] {
   background: var(--color-lansia-primary);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3,
+  .animate-ripple,
+  .animate-float-gentle {
+    animation: none;
+  }
+  .ui-card:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
 }

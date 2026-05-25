@@ -88,7 +88,7 @@ export default function PanduanPage() {
 
                 {/* Steps List */}
                 <div className="space-y-4">
-                  {[1, 2, 3].map((n, i) => (
+                  {[1, 2, 3].map((n) => (
                     <div key={n} className={stepClass}>
                       <div className={`${stepNumClass} bg-slate-100 text-relawan-primary`}>{n}</div>
                       <div>

@@ -6,22 +6,6 @@ import { usePathname } from "next/navigation";
 import { Heart, Menu, X, Globe, ChevronDown } from "lucide-react";
 import { useLanguage } from "../utils/useLanguage";
 
-function LogoMark({ className = "w-9 h-5" }) {
-  return (
-    <svg className={className} viewBox="0 0 44 20" fill="none" aria-hidden="true">
-      <path
-        d="M8 13 C 12 3, 32 3, 36 13"
-        stroke="#1E3A5F"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="8" cy="13" r="5" fill="#C2410C" />
-      <circle cx="36" cy="13" r="5" fill="#1E3A5F" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -62,147 +46,123 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
-        <Link href="/" className="flex items-center gap-2.5 group select-none">
-          <LogoMark />
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-lg font-semibold tracking-tight text-slate-900">
-              GenBridge
-            </span>
-            <span className="mt-0.5 text-[10px] font-medium text-slate-500">
-              Connecting Generations
-            </span>
+    <header className="border-b border-slate-200/80 bg-white/70 backdrop-blur sticky top-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between">
+      <Link href="/" className="flex items-center gap-3 group select-none">
+        <div className="relative w-11 h-7 flex items-center justify-center transition-transform group-hover:scale-105 duration-300">
+          <svg className="w-full h-full" viewBox="0 0 44 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#D35F2D" />
+                <stop offset="100%" stopColor="#4F46E5" />
+              </linearGradient>
+            </defs>
+            <path d="M8 13 C 12 3, 32 3, 36 13" stroke="url(#logoGrad)" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+            <circle cx="8" cy="13" r="5.5" fill="#D35F2D" />
+            <circle cx="36" cy="13" r="5.5" fill="#4F46E5" />
+          </svg>
+        </div>
+        <div className="flex flex-col">
+          <div className="flex items-baseline leading-none">
+            <span className="font-extrabold font-display text-xl tracking-tight text-slate-900">gen</span>
+            <span className="font-black font-display text-xl tracking-tight text-relawan-primary">bridge</span>
           </div>
-        </Link>
+          <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">
+            Connecting Generations
+          </span>
+        </div>
+      </Link>
 
-        <nav className="hidden xl:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                isActive(link.href)
-                  ? "bg-slate-100 text-relawan-primary"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <div className="relative" ref={dropdownRef}>
-            <button
-              type="button"
-              onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 transition-colors"
-              aria-expanded={langMenuOpen}
-              aria-haspopup="listbox"
-            >
-              <Globe className="w-4 h-4 text-slate-500" />
-              <span className="hidden sm:inline">{currentLangObj.code}</span>
-              <span className="sm:hidden">{currentLangObj.flag}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform ${langMenuOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-
-            {langMenuOpen && (
-              <div
-                role="listbox"
-                className="absolute right-0 mt-1.5 w-52 rounded-lg border border-slate-200 bg-white py-1 shadow-lg z-50"
-              >
-                {languages.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    role="option"
-                    aria-selected={lang === l.code}
-                    onClick={() => {
-                      changeLanguage(l.code);
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center justify-between px-3 py-2 text-sm text-left transition-colors ${
-                      lang === l.code
-                        ? "bg-slate-50 text-relawan-primary font-medium"
-                        : "text-slate-600 hover:bg-slate-50"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{l.flag}</span>
-                      <span>{l.name}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
+      <nav className="hidden xl:flex items-center gap-6 font-semibold text-sm text-slate-600">
+        {navLinks.map((link) => (
           <Link
-            href="/?role=volunteer"
-            className="hidden lg:inline-flex btn btn-primary text-xs py-2 px-4"
+            key={link.href}
+            href={link.href}
+            className={`hover:text-relawan-primary transition-colors py-1 ${
+              isActive(link.href) ? "text-relawan-primary font-bold border-b-2 border-relawan-primary" : ""
+            }`}
           >
-            <Heart className="w-3.5 h-3.5" />
-            <span>{t("join_volunteer")}</span>
+            {link.label}
           </Link>
+        ))}
+      </nav>
 
+      <div className="flex items-center gap-3">
+        <div className="relative" ref={dropdownRef}>
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden rounded-md p-2 text-slate-600 hover:bg-slate-100"
-            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+            onClick={() => setLangMenuOpen(!langMenuOpen)}
+            className="flex items-center gap-1.5 px-3 py-2 text-xs md:text-sm font-bold text-slate-700 hover:text-relawan-primary hover:bg-slate-50/80 rounded-full border border-slate-200/60 transition-all select-none backdrop-blur cursor-pointer shadow-sm"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <Globe className="w-4 h-4 text-relawan-primary" />
+            <span className="hidden sm:inline-flex items-center gap-1">
+              <span>{currentLangObj.flag}</span>
+              <span>{currentLangObj.code}</span>
+            </span>
+            <span className="sm:hidden">{currentLangObj.flag}</span>
+            <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${langMenuOpen ? "rotate-180" : ""}`} />
           </button>
-        </div>
-      </div>
-
-      {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-slate-100 bg-white px-5 py-4 md:px-8">
-          <nav className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`rounded-md px-3 py-2.5 text-base font-medium ${
-                  isActive(link.href) ? "bg-slate-50 text-relawan-primary" : "text-slate-700"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-4 pt-4 border-t border-slate-100">
-            <p className="text-xs font-medium text-slate-500 mb-2">Bahasa</p>
-            <div className="flex flex-wrap gap-2">
+          {langMenuOpen && (
+            <div className="absolute right-0 mt-2 w-48 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-xl py-2 z-50 animate-fade-in divide-y divide-slate-100/50">
               {languages.map((l) => (
                 <button
                   key={l.code}
                   type="button"
                   onClick={() => {
                     changeLanguage(l.code);
-                    setMobileMenuOpen(false);
+                    setLangMenuOpen(false);
                   }}
-                  className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
-                    lang === l.code
-                      ? "border-relawan-primary bg-slate-50 text-relawan-primary"
-                      : "border-slate-200 text-slate-600"
+                  className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left font-semibold hover:bg-relawan-primary/10 hover:text-relawan-primary transition-colors ${
+                    lang === l.code ? "text-relawan-primary bg-relawan-primary/10 font-bold" : "text-slate-600"
                   }`}
                 >
-                  {l.code}
+                  <span className="flex items-center gap-2">
+                    <span className="text-base">{l.flag}</span>
+                    <span>{l.name}</span>
+                  </span>
                 </button>
               ))}
             </div>
-          </div>
+          )}
+        </div>
+
+        <Link
+          href="/?role=volunteer"
+          className="hidden lg:flex bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all shadow-md shadow-relawan-primary/20 items-center gap-1.5"
+        >
+          <Heart className="w-3.5 h-3.5 fill-white text-relawan-primary/20" />
+          <span>{t("join_volunteer")}</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="xl:hidden p-2 text-slate-600 hover:text-relawan-primary hover:bg-slate-50 rounded-xl transition-all cursor-pointer"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="absolute top-[73px] left-0 w-full bg-white border-b border-slate-200 shadow-xl flex flex-col p-6 space-y-4 xl:hidden z-40">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`font-semibold text-base py-2 border-b border-slate-50 ${
+                isActive(link.href) ? "text-relawan-primary font-bold" : "text-slate-600"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link
             href="/?role=volunteer"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-4 flex w-full btn btn-primary justify-center"
+            className="w-full bg-relawan-primary text-white font-bold text-center py-3 rounded-2xl flex items-center justify-center gap-2"
           >
-            {t("join_volunteer")}
+            <Heart className="w-4 h-4 fill-white text-relawan-primary/20" />
+            <span>{t("join_volunteer")}</span>
           </Link>
         </div>
       )}

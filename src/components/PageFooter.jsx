@@ -5,7 +5,7 @@ import { useLanguage } from "../utils/useLanguage";
 export default function PageFooter() {
   const { t } = useLanguage();
   return (
-    <footer className="mt-auto border-t border-slate-800 bg-slate-900 py-8 text-center text-sm text-slate-500">
+    <footer className="bg-slate-950 text-slate-600 text-center py-8 text-sm font-semibold border-t border-slate-900 mt-auto">
       {t("footer_text")}
     </footer>
   );

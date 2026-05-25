@@ -4,9 +4,9 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { 
-  Heart, RefreshCw, ArrowLeft, HeartHandshake, 
+  Heart, Sparkles, RefreshCw, ArrowLeft, HeartHandshake, 
   Smile, MessageSquare, Send, CheckCircle2, ShieldCheck,
-  MapPin, Building2, Map, Users, Tablet, UserRound, HandHeart
+  MapPin, Building2, Map, Users, Tablet
 } from "lucide-react";
 import ElderlyDashboard from "../components/ElderlyDashboard";
 import VolunteerDashboard from "../components/VolunteerDashboard";
@@ -555,7 +555,7 @@ export default function Home() {
             window.history.pushState({}, "", "/");
           }
         }}
-        className="fixed bottom-6 left-6 z-40 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm hover:border-slate-300 hover:text-relawan-primary transition-colors"
+        className="fixed bottom-6 left-6 z-45 bg-white/80 backdrop-blur-md hover:bg-white border border-slate-200/80 text-slate-700 hover:text-relawan-primary font-bold text-xs py-3 px-5 rounded-full shadow-lg flex items-center gap-2 transition-all cursor-pointer"
         title={t("back_to_home")}
       >
         <ArrowLeft className="w-4 h-4 text-relawan-primary transition-transform group-hover:-translate-x-0.5" />
@@ -594,79 +594,104 @@ export default function Home() {
         : (userLocation || "Indonesia"));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen bg-slate-50/70 flex flex-col font-sans selection:bg-relawan-primary selection:text-white relative">
       <Navbar />
 
-      <section className="relative border-b border-slate-200 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <video autoPlay loop muted playsInline className="h-full w-full object-cover">
+      <section className="relative overflow-hidden py-32 px-6 md:px-12 border-b border-slate-200/60 z-10 flex items-center justify-center min-h-[90vh]">
+        <div className="absolute inset-0 w-full h-full -z-20 overflow-hidden">
+          <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
             <source src="/video_preview_h264.mp4" type="video/mp4" />
             <source src="/gettyimages-1999314875-640_adpp.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-slate-900/75" />
+          <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-[2px]" />
         </div>
 
-        <div className="mx-auto max-w-4xl px-6 py-24 md:py-32 md:px-10 text-center">
-          <span className="section-eyebrow border-white/20 bg-white/10 text-slate-100">
-            {t("hero_badge")}
-          </span>
+        <div className="max-w-5xl mx-auto w-full text-center space-y-10 z-10 relative">
+          <div className="space-y-4">
+            <span className="bg-white/10 border border-white/20 text-slate-200 text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-sm backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>{t("hero_badge")}</span>
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-display text-white tracking-tight leading-tight max-w-4xl mx-auto">
+              {t("hero_title")}
+            </h1>
+            <p className="text-slate-200 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-medium">
+              {t("hero_desc")}
+            </p>
+          </div>
 
-          <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight text-white md:text-5xl md:leading-tight">
-            {t("hero_title")}
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300">
-            {t("hero_desc")}
-          </p>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <button type="button" onClick={() => setActiveView("volunteer")} className="btn btn-primary">
+          <div className="flex flex-wrap justify-center gap-4 pt-4">
+            <button
+              type="button"
+              onClick={() => setActiveView("volunteer")}
+              className="bg-relawan-primary hover:bg-relawan-primary-hover text-white font-extrabold text-sm py-4 px-8 rounded-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
               {t("hero_cta_volunteer")}
             </button>
-            <button type="button" onClick={() => setActiveView("elderly")} className="btn btn-lansia">
+            <button
+              type="button"
+              onClick={() => setActiveView("elderly")}
+              className="bg-lansia-primary hover:bg-lansia-primary-hover text-white font-extrabold text-sm py-4 px-8 rounded-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
               {t("hero_cta_elderly")}
             </button>
           </div>
 
-          <dl className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/5 sm:grid-cols-3">
-            {[
-              { icon: MessageSquare, value: "1,400+", label: t("stats_minutes") },
-              { icon: Heart, value: "98%", label: t("stats_happiness") },
-              { icon: ShieldCheck, value: "100%", label: t("stats_verified") },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col items-center gap-1 px-6 py-5 text-center sm:py-6">
-                <stat.icon className="mb-1 h-5 w-5 text-slate-400" aria-hidden />
-                <dt className="text-2xl font-semibold text-white tabular-nums">{stat.value}</dt>
-                <dd className="text-xs text-slate-400">{stat.label}</dd>
+          <div className="bg-slate-950/75 border border-white/10 backdrop-blur-md shadow-2xl rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-left">
+            <div className="flex items-center gap-4 px-4 py-2 sm:py-0">
+              <div className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 flex-shrink-0">
+                <MessageSquare className="w-6 h-6" />
               </div>
-            ))}
-          </dl>
+              <div>
+                <p className="text-2xl font-black text-white leading-none">1,400+</p>
+                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1">{t("stats_minutes")}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 px-4 py-2 sm:py-0">
+              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 flex-shrink-0">
+                <Heart className="w-6 h-6 fill-rose-500/10" />
+              </div>
+              <div>
+                <p className="text-2xl font-black text-white leading-none">98%</p>
+                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1">{t("stats_happiness")}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 px-4 py-2 sm:py-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-2xl font-black text-emerald-400 leading-none">100%</p>
+                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1">{t("stats_verified")}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-7xl space-y-10 px-6 md:px-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl space-y-3">
-              <span className="section-eyebrow">
-                {lang === "ID" ? "Peta lokasi" : "Location map"}
+      <section className="py-20 px-6 md:px-12 border-b border-slate-200/50 relative z-10 bg-slate-50/40">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="text-left space-y-2">
+              <span className="bg-relawan-primary/10 border border-relawan-primary/20 text-relawan-primary text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block">
+                {lang === "ID" ? "Peta Lokasi Aktif" : "Active Location Map"}
               </span>
-              <h2 className="font-display text-2xl font-semibold text-slate-900 md:text-3xl">
+              <h2 className="font-display font-black text-3xl md:text-4xl text-slate-950">
                 {lang === "ID" ? "Temukan Panti Jompo & Lansia Terdekat" : "Find Nearest Nursing Homes & Seniors"}
               </h2>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-slate-500 text-sm font-semibold max-w-xl">
                 {lang === "ID"
-                  ? "Aktifkan GPS atau pilih provinsi untuk menemukan panti mitra GenBridge dengan lansia yang siap mengobrol."
-                  : "Enable GPS or select a province to find GenBridge partner homes with seniors ready to chat."}
+                  ? "Aktifkan GPS Anda untuk mencari panti jompo mitra GenBridge terdekat yang memiliki lansia aktif dan siap mengobrol."
+                  : "Enable your GPS to find nearby GenBridge partner nursing homes with active seniors ready to chat."}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap gap-3 items-center">
               <button
                 type="button"
                 onClick={handleDetectLocation}
                 disabled={isDetectingLocation}
-                className="btn btn-primary text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                className="bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold text-xs py-3.5 px-5 rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 <MapPin className="w-4 h-4" />
                 <span>
@@ -682,7 +707,7 @@ export default function Home() {
                   setUserLocation(e.target.value || null);
                   setGpsCoords(null);
                 }}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-relawan-primary/30 max-w-xs"
+                className="bg-white border border-slate-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-relawan-primary text-slate-700 shadow-sm max-w-xs"
               >
                 <option value="">{lang === "ID" ? "-- Pilih Provinsi --" : "-- Select Province --"}</option>
                 {INDONESIAN_PROVINCES.map((prov) => (
@@ -693,20 +718,23 @@ export default function Home() {
           </div>
 
           {userLocation ? (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 animate-fade-in">
-              <div className="lg:col-span-5 space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch animate-fade-in">
+              <div className="lg:col-span-5 space-y-4 max-h-[460px] overflow-y-auto pr-2">
                 {activePantiList?.map((panti, idx) => {
                   const isSelected = selectedPantiIndex === idx;
                   return (
-                    <button
-                      type="button"
+                    <div
                       key={idx}
                       onClick={() => setSelectedPantiIndex(idx)}
-                      className={`ui-card ui-card-interactive w-full flex gap-4 items-start p-4 text-left ${
-                        isSelected ? "is-selected" : ""
+                      className={`cursor-pointer transition-all flex gap-4 items-start p-5 rounded-2xl border-2 ${
+                        isSelected
+                          ? "bg-indigo-50/50 border-relawan-primary shadow-md"
+                          : "bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-sm"
                       }`}
                     >
-                      <div className={`icon-box ${isSelected ? "" : "icon-box-warm"}`}>
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border ${
+                        isSelected ? "bg-relawan-primary/10 border-relawan-primary text-relawan-primary" : "bg-orange-50 border-orange-100 text-orange-600"
+                      }`}>
                         <Building2 className="w-5 h-5" />
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
@@ -726,12 +754,12 @@ export default function Home() {
                           </span>
                         </div>
                       </div>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
 
-              <div className="ui-card lg:col-span-7 flex flex-col p-4 min-h-[380px]">
+              <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-[2rem] p-4 flex flex-col justify-between overflow-hidden relative shadow-md min-h-[400px]">
                 <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600">
                   <span className="flex items-center gap-1.5">
                     <Map className="w-4 h-4" />
@@ -766,14 +794,14 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            <div className="ui-card mx-auto max-w-md p-10 text-center">
-              <div className="icon-box mx-auto mb-4">
-                <MapPin className="w-5 h-5" />
+            <div className="bg-white border border-slate-200 p-12 rounded-[2.5rem] text-center space-y-4 shadow-sm flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center">
+                <MapPin className="w-8 h-8 text-relawan-primary" />
               </div>
-              <h3 className="text-lg font-medium text-slate-900">
-                {lang === "ID" ? "Belum ada lokasi terpilih" : "No location selected"}
+              <h3 className="text-lg font-bold text-slate-800">
+                {lang === "ID" ? "Belum Ada Lokasi Terpilih" : "No Location Selected"}
               </h3>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="text-xs text-slate-500 max-w-sm mx-auto font-semibold">
                 {lang === "ID"
                   ? "Gunakan tombol lokasi atau pilih provinsi di atas."
                   : "Use the location button or select a province above."}
@@ -783,163 +811,137 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="cara-kerja" className="py-16 md:py-20">
-        <div className="mx-auto max-w-5xl px-6 md:px-10">
-          <div className="mb-12 text-center">
-            <h2 className="font-display text-2xl font-semibold text-slate-900 md:text-3xl">
-              {t("roles_title")}
-            </h2>
-            <p className="mt-3 text-sm text-slate-600">{t("roles_subtitle")}</p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <article className="ui-card flex flex-col justify-between border-l-4 border-l-lansia-primary p-8">
-              <div>
-                <div className="icon-box-warm icon-box mb-5">
-                  <UserRound className="w-5 h-5" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-slate-900">
-                  {t("role_elder_title")}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{t("role_elder_desc")}</p>
-                <ul className="mt-6 space-y-2 text-sm text-slate-600">
-                  {[t("role_elder_f1"), t("role_elder_f2"), t("role_elder_f3")].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-lansia-primary mt-0.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button type="button" onClick={() => setActiveView("elderly")} className="btn btn-lansia mt-8 w-full">
-                {t("role_elder_cta")}
-              </button>
-            </article>
-
-            <article className="ui-card flex flex-col justify-between border-l-4 border-l-relawan-primary p-8">
-              <div>
-                <div className="icon-box mb-5">
-                  <HandHeart className="w-5 h-5" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-slate-900">
-                  {t("role_volunteer_title")}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{t("role_volunteer_desc")}</p>
-                <ul className="mt-6 space-y-2 text-sm text-slate-600">
-                  {[t("role_volunteer_f1"), t("role_volunteer_f2"), t("role_volunteer_f3")].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-relawan-primary mt-0.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button type="button" onClick={() => setActiveView("volunteer")} className="btn btn-primary mt-8 w-full">
-                {t("role_volunteer_cta")}
-              </button>
-            </article>
-          </div>
+      <section id="cara-kerja" className="py-20 px-6 md:px-12 max-w-7xl mx-auto w-full">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="font-display font-black text-3xl md:text-4xl text-slate-950">{t("roles_title")}</h2>
+          <p className="text-slate-500 text-sm mt-3 font-semibold">{t("roles_subtitle")}</p>
         </div>
-      </section>
-
-      <section className="border-y border-slate-200 bg-white py-14">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 md:grid-cols-3 md:px-10">
-          {[
-            { icon: ShieldCheck, title: t("trust_ktp_title"), desc: t("trust_ktp_desc") },
-            { icon: Smile, title: t("trust_mood_title"), desc: t("trust_mood_desc") },
-            { icon: HeartHandshake, title: t("trust_csr_title"), desc: t("trust_csr_desc") },
-          ].map((item) => (
-            <div key={item.title} className="flex gap-4">
-              <div className="icon-box">
-                <item.icon className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-medium text-slate-900">{item.title}</h4>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+          <div className="bg-amber-50/20 hover:bg-amber-50/50 rounded-[2.5rem] border-2 border-orange-200/50 hover:border-lansia-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div>
+              <div className="w-16 h-16 rounded-2xl bg-grad-lansia flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">👵</div>
+              <h3 className="text-2xl md:text-3xl font-black font-display text-orange-950">{t("role_elder_title")}</h3>
+              <p className="text-slate-700 font-semibold text-base mt-4 leading-relaxed">{t("role_elder_desc")}</p>
+              <ul className="mt-6 space-y-2.5 text-slate-600 text-sm font-medium">
+                <li className="flex items-center gap-2"><span className="text-lansia-primary font-bold">✓</span>{t("role_elder_f1")}</li>
+                <li className="flex items-center gap-2"><span className="text-lansia-primary font-bold">✓</span>{t("role_elder_f2")}</li>
+                <li className="flex items-center gap-2"><span className="text-lansia-primary font-bold">✓</span>{t("role_elder_f3")}</li>
+              </ul>
             </div>
-          ))}
+            <button type="button" onClick={() => setActiveView("elderly")} className="mt-8 w-full bg-lansia-primary hover:bg-lansia-primary-hover text-white font-black text-lg py-4 rounded-2xl shadow-lg transition-all cursor-pointer">
+              {t("role_elder_cta")} →
+            </button>
+          </div>
+          <div className="bg-slate-50 hover:bg-slate-100/50 rounded-[2.5rem] border-2 border-slate-200 hover:border-relawan-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
+            <div>
+              <div className="w-16 h-16 rounded-2xl bg-grad-relawan flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">🚀</div>
+              <h3 className="text-2xl md:text-3xl font-black font-display text-slate-900">{t("role_volunteer_title")}</h3>
+              <p className="text-slate-700 font-semibold text-base mt-4 leading-relaxed">{t("role_volunteer_desc")}</p>
+              <ul className="mt-6 space-y-2.5 text-slate-600 text-sm font-medium">
+                <li className="flex items-center gap-2"><span className="text-relawan-primary font-bold">✓</span>{t("role_volunteer_f1")}</li>
+                <li className="flex items-center gap-2"><span className="text-relawan-primary font-bold">✓</span>{t("role_volunteer_f2")}</li>
+                <li className="flex items-center gap-2"><span className="text-relawan-primary font-bold">✓</span>{t("role_volunteer_f3")}</li>
+              </ul>
+            </div>
+            <button type="button" onClick={() => setActiveView("volunteer")} className="mt-8 w-full bg-relawan-primary hover:bg-relawan-primary-hover text-white font-black text-lg py-4 rounded-2xl shadow-lg transition-all cursor-pointer">
+              {t("role_volunteer_cta")} →
+            </button>
+          </div>
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-slate-50 py-16 md:py-20">
-        <div className="mx-auto max-w-6xl space-y-10 px-6 md:px-10">
-          <div className="mx-auto max-w-2xl text-center space-y-3">
-            <span className="section-eyebrow">
-              {lang === "ID" ? "Data & dampak" : "Data & impact"}
+      <section className="bg-white py-16 px-6 md:px-12 border-t border-b border-slate-200">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="flex gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-relawan-primary/10 border border-relawan-primary/20 flex items-center justify-center text-relawan-primary flex-shrink-0">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-extrabold text-slate-900 text-base">{t("trust_ktp_title")}</h4>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_ktp_desc")}</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 flex-shrink-0">
+              <Smile className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-extrabold text-slate-900 text-base">{t("trust_mood_title")}</h4>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_mood_desc")}</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
+              <HeartHandshake className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-extrabold text-slate-900 text-base">{t("trust_csr_title")}</h4>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_csr_desc")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-6 md:px-12 bg-white/70 border-b border-slate-200/50 relative overflow-hidden">
+        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[500px] h-[250px] rounded-full bg-purple-500/5 blur-[120px] -z-10" />
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="bg-purple-100 border border-purple-200 text-purple-700 text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block">
+              {lang === "ID" ? "Krisis Global Real-Time" : "Real-Time Global Crisis"}
             </span>
-            <h2 className="font-display text-2xl font-semibold text-slate-900 md:text-3xl">
-              {lang === "ID" ? "Fakta: Kesehatan Mental & Kesepian" : "Facts: Mental Health & Loneliness"}
+            <h2 className="font-display font-black text-3xl md:text-4xl text-slate-900 leading-tight">
+              {lang === "ID" ? "Fakta Internasional: Kesehatan Mental & Kesepian" : "International Facts: Mental Health & Loneliness"}
             </h2>
-            <p className="text-sm leading-relaxed text-slate-600">
+            <p className="text-slate-500 text-sm font-semibold max-w-lg mx-auto leading-relaxed">
               {lang === "ID"
-                ? "Isolasi sosial lansia dan beban mental generasi muda saling berkaitan — interaksi lintas generasi membantu keduanya."
-                : "Elderly isolation and youth mental burden are linked — intergenerational connection helps both."}
+                ? "Isolasi sosial lansia dan beban mental generasi muda merupakan krisis global tersembunyi yang saling membutuhkan penyembuhan."
+                : "Elderly social isolation and youth mental burden are hidden global crises that mutually require healing."}
             </p>
           </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              {
-                value: "25%",
-                color: "text-lansia-primary",
-                title: lang === "ID" ? "Kesepian akut lansia" : "Elderly acute loneliness",
-                desc:
-                  lang === "ID"
-                    ? "WHO: 1 dari 4 orang tua global hidup terisolasi sosial, meningkatkan risiko demensia."
-                    : "WHO: 1 in 4 seniors globally live socially isolated, raising dementia risk.",
-                source: "WHO",
-              },
-              {
-                value: "72%",
-                color: "text-relawan-primary",
-                title: lang === "ID" ? "Stres & burnout pemuda" : "Youth stress & burnout",
-                desc:
-                  lang === "ID"
-                    ? "Mayoritas mahasiswa melaporkan kecemasan tinggi akibat tekanan akademis dan isolasi emosional."
-                    : "Most students report high anxiety from academic pressure and emotional isolation.",
-                source: "Harvard Health & CDC",
-              },
-              {
-                value: "32%",
-                color: "text-relawan-accent",
-                title: lang === "ID" ? "Dampak mentorship dua arah" : "Two-way mentorship impact",
-                desc:
-                  lang === "ID"
-                    ? "Interaksi lintas generasi menurunkan depresi lansia dan memperkuat ketahanan emosional pemuda."
-                    : "Intergenerational contact lowers senior depression and builds youth resilience.",
-                source: "Journal of Social Medicine",
-              },
-            ].map((card) => (
-              <article key={card.title} className="ui-card p-6 text-center">
-                <p className={`text-4xl font-semibold tabular-nums ${card.color}`}>{card.value}</p>
-                <h4 className="mt-4 font-medium text-slate-900">{card.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.desc}</p>
-                <p className="mt-4 text-xs text-slate-400">Sumber: {card.source}</p>
-              </article>
+              { pct: "25", color: "text-lansia-primary", title: lang === "ID" ? "Kesepian Akut Lansia" : "Elderly Acute Loneliness", desc: lang === "ID" ? "Laporan WHO: 1 dari 4 orang tua secara global hidup terisolasi secara sosial." : "WHO reports: 1 in 4 seniors globally live socially isolated.", src: "WHO" },
+              { pct: "72", color: "text-indigo-600", title: lang === "ID" ? "Stres & Burnout Pemuda" : "Youth Stress & Burnout", desc: lang === "ID" ? "72% mahasiswa melaporkan kecemasan tinggi dan kelelahan mental konstan." : "72% of students report high anxiety and constant burnout.", src: "Harvard Health & CDC" },
+              { pct: "100", color: "text-emerald-600", title: lang === "ID" ? "Kekuatan Mentorship Dua Arah" : "Two-Way Mentorship Impact", desc: lang === "ID" ? "Interaksi lintas generasi menurunkan depresi lansia dan memperkuat ketahanan emosional pemuda." : "Intergenerational interaction reduces senior depression and builds youth resilience.", src: "Journal of Social Medicine", check: true },
+            ].map((c) => (
+              <div key={c.title} className="bg-white/80 border border-slate-200/80 rounded-3xl p-8 hover:shadow-md transition-all flex flex-col items-center text-center space-y-6">
+                <div className="relative w-24 h-24 flex items-center justify-center">
+                  {!c.check ? (
+                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                      <path className="text-slate-100" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path className={c.color} strokeDasharray={`${c.pct}, 100`} strokeWidth="3.2" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                  ) : null}
+                  <div className={`absolute font-black text-2xl text-slate-800 ${c.check ? c.color : ""}`}>{c.check ? "✓" : `${c.pct}%`}</div>
+                </div>
+                <div className="space-y-2">
+                  <h4 className="font-extrabold text-slate-900 text-base">{c.title}</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed font-semibold">{c.desc}</p>
+                </div>
+                <span className="text-[10px] text-slate-400 font-extrabold tracking-wide uppercase">Sumber: {c.src}</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="saran" className="border-b border-slate-200 bg-slate-50 py-16 md:py-20">
-        <div className="ui-card mx-auto max-w-2xl p-8 md:p-10">
-          <div className="mb-8 text-center">
-            <span className="section-eyebrow">{t("saran_badge")}</span>
-            <h2 className="mt-4 font-display text-2xl font-semibold text-slate-900">
-              {t("saran_title")}
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">{t("saran_desc")}</p>
+      <section id="saran" className="py-20 px-6 md:px-12 bg-slate-100 border-b border-slate-200">
+        <div className="max-w-4xl mx-auto bg-white rounded-[2.5rem] border border-slate-200 p-8 md:p-12 shadow-md">
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <span className="bg-relawan-primary/10 border border-relawan-primary/20 text-relawan-primary text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider">{t("saran_badge")}</span>
+            <h2 className="font-display font-black text-2xl md:text-3xl text-slate-900 mt-4">{t("saran_title")}</h2>
+            <p className="text-slate-500 text-xs mt-2">{t("saran_desc")}</p>
           </div>
-
           {suggestionSubmitted ? (
-            <div className="py-8 text-center space-y-3">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-              <h3 className="text-lg font-medium text-slate-900">{t("saran_success")}</h3>
-              <p className="text-sm text-slate-600 max-w-xs mx-auto">{t("saran_success_desc")}</p>
+            <div className="text-center py-10 space-y-4">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-400 flex items-center justify-center mx-auto text-emerald-600">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">{t("saran_success")}</h3>
+              <p className="text-slate-600 text-xs max-w-xs mx-auto">{t("saran_success_desc")}</p>
             </div>
           ) : (
-            <form onSubmit={handleSendSuggestion} className="space-y-4 text-sm text-slate-700">
+            <form onSubmit={handleSendSuggestion} className="space-y-4 text-xs font-semibold text-slate-700">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block mb-1.5" htmlFor="sug-name">{t("saran_label_name")}</label>
@@ -949,7 +951,7 @@ export default function Home() {
                      value={suggestionName}
                      onChange={(e) => setSuggestionName(e.target.value)}
                      placeholder={t("saran_placeholder_name")}
-                     className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary/30"
+                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary font-medium"
                   />
                 </div>
                 <div>
@@ -960,11 +962,10 @@ export default function Home() {
                      value={suggestionEmail}
                      onChange={(e) => setSuggestionEmail(e.target.value)}
                      placeholder={t("saran_placeholder_email")}
-                     className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary/30"
+                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary font-medium"
                   />
                 </div>
               </div>
-
               <div>
                 <label className="block mb-1.5" htmlFor="sug-text">{t("saran_label_text")}</label>
                 <textarea
@@ -973,12 +974,11 @@ export default function Home() {
                   onChange={(e) => setSuggestionText(e.target.value)}
                   placeholder={t("saran_placeholder_text")}
                   rows="4"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary/30"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary font-medium"
                   required
                 />
               </div>
-
-              <button type="submit" className="btn btn-primary w-full">
+              <button type="submit" className="w-full bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md shadow-relawan-primary/10 flex items-center justify-center gap-2 cursor-pointer text-sm">
                 <Send className="w-4 h-4" />
                 <span>{t("saran_btn")}</span>
               </button>
@@ -987,67 +987,47 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="isu" className="bg-slate-900 py-16 md:py-20 px-6 text-center text-white md:px-10">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="font-display text-2xl font-semibold md:text-3xl">{t("mission_title")}</h2>
-          <p className="mt-6 text-base leading-relaxed text-slate-300">{t("mission_desc")}</p>
-          <blockquote className="mt-8 border-l-2 border-lansia-primary pl-4 text-left text-slate-200 italic md:text-center md:border-l-0 md:pl-0">
-            {t("mission_quote")}
-          </blockquote>
+      <section id="isu" className="bg-slate-950 text-white py-20 px-6 md:px-12 text-center border-b border-slate-900">
+        <div className="max-w-4xl mx-auto">
+          <Heart className="w-12 h-12 text-rose-500 fill-rose-500 mx-auto" />
+          <h2 className="text-3xl md:text-4xl font-extrabold font-display mt-4">{t("mission_title")}</h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-lansia-primary to-relawan-primary mx-auto mt-4 rounded-full" />
+          <p className="text-slate-400 mt-8 text-base md:text-lg leading-relaxed">{t("mission_desc")}</p>
+          <p className="text-relawan-primary font-black mt-6 text-lg md:text-xl italic">{t("mission_quote")}</p>
         </div>
       </section>
 
-      <footer className="border-t border-slate-800 bg-slate-900 py-8 text-center text-sm text-slate-500">
+      <footer className="bg-slate-950 text-slate-600 text-center py-8 text-sm font-semibold border-t border-slate-900">
         {t("footer_text")}
       </footer>
 
       {showDemoPanel && (
-        <aside className="fixed bottom-6 right-6 z-40 w-72 rounded-lg border border-slate-200 bg-white p-4 shadow-lg">
-          <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
-            <span className="text-xs font-medium text-slate-700">{t("simulation_panel")}</span>
-            <button
-              type="button"
-              onClick={() => setShowDemoPanel(false)}
-              className="text-xs text-slate-500 hover:text-slate-800"
-            >
-              Tutup
-            </button>
+        <div className="fixed bottom-6 right-6 z-40 bg-slate-950/90 backdrop-blur-md border border-slate-800 rounded-3xl p-5 shadow-2xl max-w-sm text-white">
+          <div className="flex items-center justify-between gap-6 border-b border-slate-800 pb-2 mb-3">
+            <span className="font-extrabold text-xs text-relawan-primary flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-amber-400" />
+              {t("simulation_panel")}
+            </span>
+            <button type="button" onClick={() => setShowDemoPanel(false)} className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded cursor-pointer font-bold">Tutup</button>
           </div>
-          <p className="mb-3 text-xs leading-relaxed text-slate-500">{t("simulation_desc")}</p>
+          <p className="text-[10px] text-slate-400 leading-relaxed mb-4">{t("simulation_desc")}</p>
           <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => { setActiveView("elderly"); setInCall(false); }}
-              className="rounded-md border border-slate-200 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              {t("sim_mode_elder")}
+            <button type="button" onClick={() => { setActiveView("elderly"); setInCall(false); }} className="w-full text-xs text-left font-bold bg-lansia-primary/20 text-lansia-primary border border-lansia-primary/30 hover:bg-lansia-primary/30 py-2.5 px-3 rounded-lg flex items-center justify-between cursor-pointer">
+              <span>{t("sim_mode_elder")}</span><span>👵</span>
             </button>
-            <button
-              type="button"
-              onClick={() => { setActiveView("volunteer"); setInCall(false); }}
-              className="rounded-md border border-slate-200 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              {t("sim_mode_volunteer")}
+            <button type="button" onClick={() => { setActiveView("volunteer"); setInCall(false); }} className="w-full text-xs text-left font-bold bg-relawan-primary/20 text-relawan-primary border border-relawan-primary/30 hover:bg-relawan-primary/30 py-2.5 px-3 rounded-lg flex items-center justify-between cursor-pointer">
+              <span>{t("sim_mode_volunteer")}</span><span>🚀</span>
             </button>
-            <button
-              type="button"
-              onClick={handleResetDemo}
-              className="flex items-center gap-2 rounded-md border border-red-200 px-3 py-2 text-left text-xs font-medium text-red-800 hover:bg-red-50"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              {t("sim_reset")}
+            <button type="button" onClick={handleResetDemo} className="w-full text-xs text-left font-bold bg-lansia-red/20 text-lansia-red border border-lansia-red/30 hover:bg-lansia-red/30 py-2.5 px-3 rounded-lg flex items-center gap-2 cursor-pointer">
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>{t("sim_reset")}</span>
             </button>
           </div>
-        </aside>
+        </div>
       )}
-
       {!showDemoPanel && (
-        <button
-          type="button"
-          onClick={() => setShowDemoPanel(true)}
-          className="fixed bottom-6 right-6 z-40 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-700 shadow-md hover:border-slate-300"
-        >
-          {t("simulation_panel")}
+        <button type="button" onClick={() => setShowDemoPanel(true)} className="fixed bottom-6 right-6 z-40 bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold text-xs py-3 px-5 rounded-full shadow-xl flex items-center gap-2 border border-relawan-primary/50 cursor-pointer">
+          <span>Panel Kontrol Simulasi</span>
         </button>
       )}
     </div>

@@ -25,21 +25,19 @@ export default function TentangPage() {
   ];
 
   return (
-    <div className="page-shell">
+    <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
       <Navbar />
       <PageHero badge={t("about_badge")} title={t("about_title")} description={t("about_desc")} />
 
-      <section className="page-section">
+      <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
           <div>
-            <h2 className="mb-6 font-display text-2xl font-semibold text-slate-900">
-              {t("about_heading_tech")}
-            </h2>
-            <p className="mb-6 text-base leading-relaxed text-slate-600">{t("about_p1")}</p>
-            <p className="mb-8 text-base leading-relaxed text-slate-600">{t("about_p2")}</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/?role=volunteer" className="btn btn-primary">{t("about_btn_join")}</Link>
-              <Link href="/kontak" className="btn btn-secondary">{t("about_btn_register")}</Link>
+            <h2 className="text-3xl font-extrabold text-slate-900 font-display mb-6">{t("about_heading_tech")}</h2>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-6">{t("about_p1")}</p>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-8">{t("about_p2")}</p>
+            <div className="flex gap-4 flex-wrap">
+              <Link href="/?role=volunteer" className="bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all text-sm">{t("about_btn_join")}</Link>
+              <Link href="/kontak" className="bg-white hover:bg-slate-50 text-slate-800 font-bold px-6 py-3 rounded-xl border border-slate-300 shadow-sm transition-all text-sm">{t("about_btn_register")}</Link>
             </div>
           </div>
           <div className="flex justify-center">
@@ -55,37 +53,35 @@ export default function TentangPage() {
         </div>
       </section>
 
-      <section className="border-y border-slate-800 bg-slate-900 py-16 text-white">
-        <div className="page-section !py-0">
-          <div className="mb-10 text-center">
-            <h2 className="font-display text-2xl font-semibold">{t("about_crisis_title")}</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">{t("about_crisis_desc")}</p>
+      <section className="bg-slate-950 text-white py-16 px-6 md:px-12 border-t border-b border-slate-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-extrabold font-display">{t("about_crisis_title")}</h2>
+            <p className="text-slate-400 mt-2 max-w-xl mx-auto">{t("about_crisis_desc")}</p>
           </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {crisisStats.map((stat) => (
-              <article key={stat.title} className="rounded-xl border border-slate-700 bg-slate-800/50 p-8 text-center">
-                <p className={`text-4xl font-semibold tabular-nums ${stat.color}`}>{stat.value}</p>
-                <h3 className="mt-4 font-medium">{stat.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{stat.desc}</p>
-              </article>
+              <div key={stat.title} className="bg-slate-900/50 border border-slate-800 p-8 rounded-2xl text-center">
+                <span className={`text-5xl font-black font-display ${stat.color}`}>{stat.value}</span>
+                <h3 className="text-xl font-bold mt-4">{stat.title}</h3>
+                <p className="text-sm text-slate-400 mt-2 leading-relaxed">{stat.desc}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="page-section">
-        <h2 className="mb-10 text-center font-display text-2xl font-semibold text-slate-900">
-          {t("about_values_title")}
-        </h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto w-full">
+        <h2 className="text-center font-display font-extrabold text-3xl text-slate-900 mb-12">{t("about_values_title")}</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {values.map((item) => (
-            <article key={item.title} className="ui-card flex flex-col items-center p-8 text-center">
-              <div className="icon-box mb-5">
-                <item.icon className="h-5 w-5" />
+            <div key={item.title} className="bg-white border border-slate-200/60 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-2xl bg-relawan-primary/10 flex items-center justify-center mb-6">
+                <item.icon className="w-6 h-6 text-relawan-primary" />
               </div>
-              <h3 className="font-medium text-slate-900">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-            </article>
+              <h3 className="text-xl font-bold text-slate-900">{item.title}</h3>
+              <p className="text-slate-600 text-sm mt-3 leading-relaxed">{item.desc}</p>
+            </div>
           ))}
         </div>
       </section>
