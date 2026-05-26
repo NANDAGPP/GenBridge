@@ -215,6 +215,7 @@ export default function DampakSosialPage() {
 
   return (
     <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+      <title>{lang === "ID" ? "Dampak Sosial - GenBridge" : "Social Impact - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("impact_badge")} title={t("impact_title")} description={t("impact_desc")} />
 

@@ -14,7 +14,7 @@ const BENEFITS = [
 ];
 
 export default function KontakPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     pantiName: "",
@@ -40,6 +40,7 @@ export default function KontakPage() {
 
   return (
     <div className="min-h-screen bg-slate-50/30 flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+      <title>{lang === "ID" ? "Hubungi Kami - GenBridge" : "Contact Us - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("contact_badge")} title={t("contact_title")} description={t("contact_desc")} accent="emerald" />
 

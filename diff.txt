@@ -1,0 +1,1100 @@
+﻿diff --git a/src/app/page.js b/src/app/page.js
+index 2d37b5c..cd0964f 100644
+--- a/src/app/page.js
++++ b/src/app/page.js
+@@ -1,65 +1,1041 @@
++"use client";
++
++import React, { useState, useEffect } from "react";
+ import Image from "next/image";
++import Link from "next/link";
++import { 
++  Heart, Sparkles, RefreshCw, ArrowLeft, HeartHandshake, 
++  BookOpen, Clock, Smile, MessageSquare, Send, CheckCircle2, ShieldCheck
++} from "lucide-react";
++import ElderlyDashboard from "../components/ElderlyDashboard";
++import VolunteerDashboard from "../components/VolunteerDashboard";
++import CallSession from "../components/CallSession";
++import Navbar from "../components/Navbar";
++import { useLanguage } from "../utils/useLanguage";
++
++const PROVINCE_CAPITALS = {
++  "Aceh": "Banda Aceh",
++  "Sumatera Utara": "Medan",
++  "Sumatera Barat": "Padang",
++  "Riau": "Pekanbaru",
++  "Kepulauan Riau": "Tanjungpinang",
++  "Jambi": "Jambi",
++  "Sumatera Selatan": "Palembang",
++  "Bangka Belitung": "Pangkalpinang",
++  "Bengkulu": "Bengkulu",
++  "Lampung": "Bandar Lampung",
++  "DKI Jakarta": "Jakarta",
++  "Jawa Barat": "Bandung",
++  "Banten": "Serang",
++  "Jawa Tengah": "Semarang",
++  "DI Yogyakarta": "Yogyakarta",
++  "Jawa Timur": "Surabaya",
++  "Bali": "Denpasar",
++  "Nusa Tenggara Barat": "Mataram",
++  "Nusa Tenggara Timur": "Kupang",
++  "Kalimantan Barat": "Pontianak",
++  "Kalimantan Tengah": "Palangkaraya",
++  "Kalimantan Selatan": "Banjarmasin",
++  "Kalimantan Timur": "Samarinda",
++  "Kalimantan Utara": "Tanjung Selor",
++  "Sulawesi Utara": "Manado",
++  "Gorontalo": "Gorontalo",
++  "Sulawesi Tengah": "Palu",
++  "Sulawesi Barat": "Mamuju",
++  "Sulawesi Selatan": "Makassar",
++  "Sulawesi Tenggara": "Kendari",
++  "Maluku": "Ambon",
++  "Maluku Utara": "Sofifi",
++  "Papua Barat": "Manokwari",
++  "Papua": "Jayapura",
++  "Papua Tengah": "Nabire",
++  "Papua Pegunungan": "Wamena",
++  "Papua Selatan": "Merauke",
++  "Papua Barat Daya": "Sorong"
++};
++
++const REAL_PANTISES_DATABASE = {
++  "Aceh": [
++    { name: "UPTD Rumoh Sejahtera Geunaseh Syarifah", distance: "1.8 km", address: "Banda Aceh, Aceh", activeElders: 8, tablets: 2 },
++    { name: "Panti Jompo Darussa'adah", distance: "3.5 km", address: "Aceh Besar, Aceh", activeElders: 5, tablets: 1 }
++  ],
++  "Sumatera Utara": [
++    { name: "Panti Jompo Karya Kasih Medan", distance: "2.3 km", address: "Medan Johor, Medan, Sumatera Utara", activeElders: 11, tablets: 3 },
++    { name: "UPT Pelayanan Sosial Lanjut Usia Binjai", distance: "5.1 km", address: "Binjai Timur, Binjai, Sumatera Utara", activeElders: 9, tablets: 2 }
++  ],
++  "Sumatera Barat": [
++    { name: "Panti Sosial Tresna Werdha Sabai Nan Aluih", distance: "2.7 km", address: "Sicincin, Padang Pariaman, Sumatera Barat", activeElders: 7, tablets: 2 },
++    { name: "Panti Wreda Wisma Kasih Padang", distance: "4.2 km", address: "Padang Barat, Padang, Sumatera Barat", activeElders: 5, tablets: 1 }
++  ],
++  "Riau": [
++    { name: "Panti Sosial Tresna Werdha Khusnul Khotimah", distance: "1.9 km", address: "Pekanbaru, Riau", activeElders: 8, tablets: 2 }
++  ],
++  "Kepulauan Riau": [
++    { name: "Rumah Bahagia Bintan", distance: "3.4 km", address: "Gunung Kijang, Bintan, Kepulauan Riau", activeElders: 6, tablets: 2 },
++    { name: "Panti Lanjut Usia Miftahul Ulum", distance: "4.8 km", address: "Tanjungpinang, Kepulauan Riau", activeElders: 4, tablets: 1 }
++  ],
++  "Jambi": [
++    { name: "Panti Sosial Tresna Werdha Budi Luhur", distance: "2.1 km", address: "Kota Baru, Jambi", activeElders: 7, tablets: 2 }
++  ],
++  "Sumatera Selatan": [
++    { name: "Panti Sosial Tresna Werdha Teratai Palembang", distance: "2.4 km", address: "Sukarami, Palembang, Sumatera Selatan", activeElders: 10, tablets: 3 }
++  ],
++  "Bangka Belitung": [
++    { name: "Panti Jompo Siti Anna Pangkalpinang", distance: "1.5 km", address: "Pangkalpinang, Bangka Belitung", activeElders: 6, tablets: 2 }
++  ],
++  "Bengkulu": [
++    { name: "Panti Sosial Tresna Werdha Bengkulu", distance: "2.6 km", address: "Gading Cempaka, Bengkulu", activeElders: 5, tablets: 1 }
++  ],
++  "Lampung": [
++    { name: "Panti Sosial Tresna Werdha Tresna Asih", distance: "3.1 km", address: "Natar, Lampung Selatan, Lampung", activeElders: 9, tablets: 3 }
++  ],
++  "DKI Jakarta": [
++    { name: "Panti Sosial Tresna Werdha Budi Mulia 1", distance: "1.2 km", address: "Cipayung, Jakarta Timur, DKI Jakarta", activeElders: 14, tablets: 4 },
++    { name: "Panti Sosial Tresna Werdha Budi Mulia 3", distance: "2.8 km", address: "Cilandak, Jakarta Selatan, DKI Jakarta", activeElders: 12, tablets: 3 },
++    { name: "Sasana Tresna Werdha RIA Pembangunan", distance: "4.5 km", address: "Cibubur, Jakarta Timur, DKI Jakarta", activeElders: 9, tablets: 3 }
++  ],
++  "Jawa Barat": [
++    { name: "Panti Wreda Senjarawi Bandung", distance: "1.5 km", address: "Coblong, Bandung, Jawa Barat", activeElders: 10, tablets: 3 },
++    { name: "Panti Sosial Tresna Werdha Ciparay", distance: "3.1 km", address: "Ciparay, Bandung, Jawa Barat", activeElders: 8, tablets: 2 }
++  ],
++  "Banten": [
++    { name: "Panti Wreda Marfati Tangerang", distance: "2.0 km", address: "Neglasari, Tangerang, Banten", activeElders: 9, tablets: 3 },
++    { name: "Panti Sosial Tresna Werdha Budi Mulia 2", distance: "4.3 km", address: "Cipondoh, Tangerang, Banten", activeElders: 7, tablets: 2 }
++  ],
++  "Jawa Tengah": [
++    { name: "Panti Wreda Pengayoman Semarang", distance: "2.1 km", address: "Semarang Barat, Semarang, Jawa Tengah", activeElders: 8, tablets: 2 },
++    { name: "Panti Pelayanan Sosial Lanjut Usia Sudagaran", distance: "4.7 km", address: "Banyumas, Jawa Tengah", activeElders: 6, tablets: 2 }
++  ],
++  "DI Yogyakarta": [
++    { name: "BPSTW Unit Abiyoso Sleman", distance: "1.9 km", address: "Pakem, Sleman, DI Yogyakarta", activeElders: 11, tablets: 3 },
++    { name: "BPSTW Unit Budi Luhur Bantul", distance: "3.5 km", address: "Kasihan, Bantul, DI Yogyakarta", activeElders: 8, tablets: 2 }
++  ],
++  "Jawa Timur": [
++    { name: "Panti Wreda Hargo Dedali Surabaya", distance: "1.9 km", address: "Manyar Sabrangan, Surabaya, Jawa Timur", activeElders: 12, tablets: 4 },
++    { name: "UPT Pelayanan Sosial Lanjut Usia Pasuruan", distance: "4.2 km", address: "Pasuruan, Jawa Timur", activeElders: 7, tablets: 2 }
++  ],
++  "Bali": [
++    { name: "Panti Sosial Tresna Werdha Wana Seraya Denpasar", distance: "2.4 km", address: "Kesiman, Denpasar Timur, Denpasar, Bali", activeElders: 8, tablets: 2 },
++    { name: "Panti Jompo Syailendra Badung", distance: "4.1 km", address: "Mengwi, Badung, Bali", activeElders: 5, tablets: 1 }
++  ],
++  "Nusa Tenggara Barat": [
++    { name: "Panti Sosial Tresna Werdha Nirwana Puri Mataram", distance: "2.2 km", address: "Mataram, Nusa Tenggara Barat", activeElders: 7, tablets: 2 }
++  ],
++  "Nusa Tenggara Timur": [
++    { name: "Panti Sosial Tresna Werdha Budi Agung Kupang", distance: "3.0 km", address: "Oebobo, Kupang, Nusa Tenggara Timur", activeElders: 6, tablets: 2 }
++  ],
++  "Kalimantan Barat": [
++    { name: "Panti Sosial Tresna Werdha Mulia Dharma", distance: "1.6 km", address: "Pontianak Kota, Pontianak, Kalimantan Barat", activeElders: 9, tablets: 3 },
++    { name: "Panti Jompo Graha Kasih Wreda", distance: "3.2 km", address: "Pontianak Selatan, Pontianak, Kalimantan Barat", activeElders: 5, tablets: 2 }
++  ],
++  "Kalimantan Tengah": [
++    { name: "Panti Sosial Tresna Werdha Sinta Rangkang", distance: "2.8 km", address: "Jekan Raya, Palangkaraya, Kalimantan Tengah", activeElders: 6, tablets: 2 }
++  ],
++  "Kalimantan Selatan": [
++    { name: "Panti Sosial Tresna Werdha Budi Sejahtera", distance: "3.5 km", address: "Landasan Ulin, Banjarbaru, Kalimantan Selatan", activeElders: 8, tablets: 2 }
++  ],
++  "Kalimantan Timur": [
++    { name: "Panti Sosial Tresna Werdha Nirwana Puri Samarinda", distance: "2.4 km", address: "Samarinda Ulu, Samarinda, Kalimantan Timur", activeElders: 9, tablets: 3 }
++  ],
++  "Kalimantan Utara": [
++    { name: "Panti Asuhan Lanjut Usia Tarakan", distance: "4.0 km", address: "Tarakan, Kalimantan Utara", activeElders: 5, tablets: 1 }
++  ],
++  "Sulawesi Utara": [
++    { name: "Panti Sosial Tresna Werdha Wene Pineleng", distance: "3.2 km", address: "Pineleng, Minahasa, Sulawesi Utara", activeElders: 7, tablets: 2 }
++  ],
++  "Gorontalo": [
++    { name: "Panti Jompo Tresna Werdha Ilomata Gorontalo", distance: "2.5 km", address: "Kota Timur, Gorontalo", activeElders: 6, tablets: 2 }
++  ],
++  "Sulawesi Tengah": [
++    { name: "Panti Sosial Tresna Werdha Wana Manggala Palu", distance: "3.1 km", address: "Palu Selatan, Palu, Sulawesi Tengah", activeElders: 7, tablets: 2 }
++  ],
++  "Sulawesi Barat": [
++    { name: "Panti Jompo Lanjut Usia Mamuju", distance: "3.8 km", address: "Simboro, Mamuju, Sulawesi Barat", activeElders: 4, tablets: 1 }
++  ],
++  "Sulawesi Selatan": [
++    { name: "Panti Sosial Tresna Werdha Gau Mabaji Gowa", distance: "2.9 km", address: "Bontomarannu, Gowa, Sulawesi Selatan", activeElders: 10, tablets: 3 },
++    { name: "Panti Jompo Theyston Makassar", distance: "4.5 km", address: "Panakkukang, Makassar, Sulawesi Selatan", activeElders: 6, tablets: 2 }
++  ],
++  "Sulawesi Tenggara": [
++    { name: "Panti Sosial Tresna Werdha Minaula Kendari", distance: "2.1 km", address: "Ranomeeto, Kendari, Sulawesi Tenggara", activeElders: 8, tablets: 2 }
++  ],
++  "Maluku": [
++    { name: "Panti Sosial Tresna Werdha Inakaka Ambon", distance: "3.3 km", address: "Baguala, Ambon, Maluku", activeElders: 6, tablets: 2 }
++  ],
++  "Maluku Utara": [
++    { name: "Panti Sosial Tresna Werdha Sofifi", distance: "2.7 km", address: "Sofifi, Maluku Utara", activeElders: 5, tablets: 1 }
++  ],
++  "Papua Barat": [
++    { name: "Panti Jompo Manokwari", distance: "4.2 km", address: "Manokwari, Papua Barat", activeElders: 4, tablets: 1 }
++  ],
++  "Papua": [
++    { name: "Panti Sosial Tresna Werdha Jayapura", distance: "3.6 km", address: "Muara Tami, Jayapura, Papua", activeElders: 6, tablets: 2 }
++  ],
++  "Papua Tengah": [
++    { name: "Panti Sosial Lanjut Usia Nabire", distance: "4.5 km", address: "Nabire, Papua Tengah", activeElders: 4, tablets: 1 }
++  ],
++  "Papua Pegunungan": [
++    { name: "Panti Sosial Lanjut Usia Wamena", distance: "5.0 km", address: "Wamena, Papua Pegunungan", activeElders: 3, tablets: 1 }
++  ],
++  "Papua Selatan": [
++    { name: "Panti Sosial Lanjut Usia Merauke", distance: "4.2 km", address: "Merauke, Papua Selatan", activeElders: 4, tablets: 1 }
++  ],
++  "Papua Barat Daya": [
++    { name: "Panti Jompo Sorong", distance: "3.8 km", address: "Sorong, Papua Barat Daya", activeElders: 5, tablets: 1 }
++  ]
++};
++
++const LOADING_QUOTES = [
++  "ΓÇ£Mendengar adalah cara paling tulus untuk mencintai seseorang.ΓÇ¥",
++  "ΓÇ£Kebijaksanaan masa lalu adalah lentera terbaik untuk masa depan.ΓÇ¥",
++  "ΓÇ£Setiap cerita sederhana adalah jembatan hangat bagi jiwa yang sepi.ΓÇ¥",
++  "ΓÇ£Menghubungkan ketulusan kaum muda dengan keteduhan para sesepuh.ΓÇ¥",
++  "ΓÇ£Di GenBridge, setiap suara didengar dan setiap cerita dihargai.ΓÇ¥"
++];
+ 
+ export default function Home() {
+-  return (
+-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+-        <Image
+-          className="dark:invert"
+-          src="/next.svg"
+-          alt="Next.js logo"
+-          width={100}
+-          height={20}
+-          priority
+-        />
+-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+-            To get started, edit the page.js file.
+-          </h1>
+-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+-            Looking for a starting point or more instructions? Head over to{" "}
+-            <a
+-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+-              className="font-medium text-zinc-950 dark:text-zinc-50"
++  const { lang, changeLanguage, t } = useLanguage();
++  const [activeView, setActiveView] = useState("landing"); // landing, elderly, volunteer
++  const [inCall, setInCall] = useState(false);
++  const [callSessionData, setCallSessionData] = useState({
++    volunteerName: "",
++    elderName: "",
++    role: ""
++  });
++  const [showDemoPanel, setShowDemoPanel] = useState(true);
++
++  // States untuk Form Saran & Masukan (Feedback)
++  const [suggestionName, setSuggestionName] = useState("");
++  const [suggestionEmail, setSuggestionEmail] = useState("");
++  const [suggestionText, setSuggestionText] = useState("");
++  const [suggestionSubmitted, setSuggestionSubmitted] = useState(false);
++
++  // States untuk Loading Screen Transisi
++  const [isLoading, setIsLoading] = useState(true);
++  const [fadeLoading, setFadeLoading] = useState(false);
++  const [loadingQuote, setLoadingQuote] = useState("");
++
++  // States untuk Lokasi & Panti Terdekat
++  const [userLocation, setUserLocation] = useState(null);
++  const [isDetectingLocation, setIsDetectingLocation] = useState(false);
++  const [gpsCoords, setGpsCoords] = useState(null);
++  const [selectedPantiIndex, setSelectedPantiIndex] = useState(0);
++
++  const INDONESIAN_PROVINCES = [
++    "Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Kepulauan Riau", 
++    "Jambi", "Sumatera Selatan", "Bangka Belitung", "Bengkulu", "Lampung", 
++    "DKI Jakarta", "Jawa Barat", "Banten", "Jawa Tengah", "DI Yogyakarta", 
++    "Jawa Timur", "Bali", "Nusa Tenggara Barat", "Nusa Tenggara Timur", 
++    "Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur", 
++    "Kalimantan Utara", "Sulawesi Utara", "Gorontalo", "Sulawesi Tengah", 
++    "Sulawesi Barat", "Sulawesi Selatan", "Sulawesi Tenggara", "Maluku", 
++    "Maluku Utara", "Papua Barat", "Papua", "Papua Tengah", "Papua Pegunungan", 
++    "Papua Selatan", "Papua Barat Daya"
++  ];
++ 
++  const handleDetectLocation = () => {
++    setIsDetectingLocation(true);
++    if (typeof window !== "undefined" && navigator.geolocation) {
++      navigator.geolocation.getCurrentPosition(
++        (position) => {
++          const { latitude, longitude } = position.coords;
++          setGpsCoords({ lat: latitude.toFixed(4), lon: longitude.toFixed(4) });
++          setUserLocation("Lokasi Saya (Terdeteksi via GPS)");
++          setIsDetectingLocation(false);
++        },
++        (error) => {
++          console.warn("Geolocation error:", error);
++          setUserLocation("Lokasi Saya (Simulasi GPS)");
++          setGpsCoords({ lat: "-6.2088", lon: "106.8456" });
++          setIsDetectingLocation(false);
++        },
++        { enableHighAccuracy: true, timeout: 5000 }
++      );
++    } else {
++      setUserLocation("Lokasi Saya (Simulasi GPS)");
++      setGpsCoords({ lat: "-6.2088", lon: "106.8456" });
++      setIsDetectingLocation(false);
++    }
++  };
++
++  const hash = (str) => {
++    let h = 0;
++    if (!str) return h;
++    for (let i = 0; i < str.length; i++) {
++      h = str.charCodeAt(i) + ((h << 5) - h);
++    }
++    return Math.abs(h);
++  };
++
++  // Koordinat pusat tiap provinsi untuk mencocokkan GPS ke provinsi terdekat
++  const PROVINCE_CENTROIDS = {
++    "Aceh": { lat: 5.5483, lon: 95.3238 },
++    "Sumatera Utara": { lat: 2.1154, lon: 99.5451 },
++    "Sumatera Barat": { lat: -0.7399, lon: 100.8000 },
++    "Riau": { lat: 1.7050, lon: 101.4478 },
++    "Kepulauan Riau": { lat: 3.9457, lon: 108.1429 },
++    "Jambi": { lat: -1.4852, lon: 102.4381 },
++    "Sumatera Selatan": { lat: -3.3194, lon: 103.9144 },
++    "Bangka Belitung": { lat: -2.7411, lon: 106.4406 },
++    "Bengkulu": { lat: -3.5778, lon: 102.3464 },
++    "Lampung": { lat: -4.5586, lon: 105.4068 },
++    "DKI Jakarta": { lat: -6.2088, lon: 106.8456 },
++    "Jawa Barat": { lat: -6.9175, lon: 107.6191 },
++    "Banten": { lat: -6.4058, lon: 106.0640 },
++    "Jawa Tengah": { lat: -7.1510, lon: 110.1403 },
++    "DI Yogyakarta": { lat: -7.7956, lon: 110.3695 },
++    "Jawa Timur": { lat: -7.5361, lon: 112.2384 },
++    "Bali": { lat: -8.3405, lon: 115.0920 },
++    "Nusa Tenggara Barat": { lat: -8.6529, lon: 117.3616 },
++    "Nusa Tenggara Timur": { lat: -8.6574, lon: 121.0794 },
++    "Kalimantan Barat": { lat: -0.2788, lon: 111.4753 },
++    "Kalimantan Tengah": { lat: -1.6815, lon: 113.3824 },
++    "Kalimantan Selatan": { lat: -3.0926, lon: 115.2838 },
++    "Kalimantan Timur": { lat: 1.6407, lon: 116.4194 },
++    "Kalimantan Utara": { lat: 3.0731, lon: 116.0414 },
++    "Sulawesi Utara": { lat: 0.6247, lon: 123.9750 },
++    "Gorontalo": { lat: 0.6999, lon: 122.4467 },
++    "Sulawesi Tengah": { lat: -1.4300, lon: 121.4456 },
++    "Sulawesi Barat": { lat: -2.8442, lon: 119.2321 },
++    "Sulawesi Selatan": { lat: -3.6688, lon: 119.9741 },
++    "Sulawesi Tenggara": { lat: -4.1449, lon: 122.1748 },
++    "Maluku": { lat: -3.2385, lon: 130.1453 },
++    "Maluku Utara": { lat: 1.5710, lon: 127.8088 },
++    "Papua Barat": { lat: -1.3361, lon: 133.1747 },
++    "Papua": { lat: -4.2699, lon: 138.0804 },
++    "Papua Tengah": { lat: -3.5853, lon: 135.8000 },
++    "Papua Pegunungan": { lat: -4.1000, lon: 138.9500 },
++    "Papua Selatan": { lat: -7.4700, lon: 140.3000 },
++    "Papua Barat Daya": { lat: -1.1320, lon: 131.5150 }
++  };
++
++  // Hitung jarak Haversine antara dua titik koordinat (km)
++  const haversineDistance = (lat1, lon1, lat2, lon2) => {
++    const R = 6371; // radius bumi dalam km
++    const dLat = (lat2 - lat1) * Math.PI / 180;
++    const dLon = (lon2 - lon1) * Math.PI / 180;
++    const a = Math.sin(dLat / 2) ** 2 +
++      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
++      Math.sin(dLon / 2) ** 2;
++    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
++  };
++
++  // Cari provinsi terdekat dari koordinat GPS pengguna
++  const findNearestProvince = (lat, lon) => {
++    let nearest = "DKI Jakarta";
++    let minDist = Infinity;
++    for (const [province, centroid] of Object.entries(PROVINCE_CENTROIDS)) {
++      const dist = haversineDistance(lat, lon, centroid.lat, centroid.lon);
++      if (dist < minDist) {
++        minDist = dist;
++        nearest = province;
++      }
++    }
++    return nearest;
++  };
++
++  const getPantiList = () => {
++    if (!userLocation) return [];
++    
++    if (userLocation.startsWith("Lokasi Saya") && gpsCoords) {
++      const userLat = parseFloat(gpsCoords.lat);
++      const userLon = parseFloat(gpsCoords.lon);
++      const nearestProv = findNearestProvince(userLat, userLon);
++      const pantiList = REAL_PANTISES_DATABASE[nearestProv] || [];
++      
++      // Hitung ulang jarak perkiraan dari GPS pengguna ke setiap panti
++      // Gunakan centroid provinsi + offset kecil sebagai perkiraan lokasi panti
++      return pantiList.map((panti, idx) => {
++        const provCentroid = PROVINCE_CENTROIDS[nearestProv];
++        // Tambahkan offset kecil per panti agar jarak berbeda
++        const pantiLat = provCentroid.lat + (idx * 0.008);
++        const pantiLon = provCentroid.lon + (idx * 0.005);
++        const distKm = haversineDistance(userLat, userLon, pantiLat, pantiLon);
++        return {
++          ...panti,
++          distance: distKm < 1 ? `${(distKm * 1000).toFixed(0)} m` : `${distKm.toFixed(1)} km`,
++          _province: nearestProv
++        };
++      }).sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
++    }
++ 
++    return REAL_PANTISES_DATABASE[userLocation] || [];
++  };
++
++    // Inisialisasi Loading Screen
++    useEffect(() => {
++      const randomQuote = LOADING_QUOTES[Math.floor(Math.random() * LOADING_QUOTES.length)];
++      setTimeout(() => {
++        setLoadingQuote(randomQuote);
++      }, 0);
++
++      const fadeTimeout = setTimeout(() => {
++        setFadeLoading(true);
++      }, 1800);
++
++      const finishTimeout = setTimeout(() => {
++        setIsLoading(false);
++      }, 2500);
++
++      return () => {
++        clearTimeout(fadeTimeout);
++        clearTimeout(finishTimeout);
++      };
++    }, []);
++
++    // Deteksi query parameter di URL pada saat komponen dimuat (client-side)
++    useEffect(() => {
++      if (typeof window !== "undefined") {
++        const params = new URLSearchParams(window.location.search);
++        const role = params.get("role");
++        if (role === "volunteer") {
++          setTimeout(() => {
++            setActiveView("volunteer");
++          }, 0);
++        } else if (role === "elderly") {
++          setTimeout(() => {
++            setActiveView("elderly");
++          }, 0);
++        }
++      }
++    }, []);
++
++    // Reset indeks panti terpilih ketika lokasi berubah
++    useEffect(() => {
++      setTimeout(() => {
++        setSelectedPantiIndex(0);
++      }, 0);
++    }, [userLocation]);
++
++  // Sync status panggilan secara berkala dari localStorage
++  useEffect(() => {
++    const syncState = () => {
++      try {
++        const stored = localStorage.getItem("jembatan_generasi_call_state");
++        if (stored) {
++          const callState = JSON.parse(stored);
++          if (callState.status === "connected") {
++            if (!inCall) {
++              setInCall(true);
++              setCallSessionData({
++                volunteerName: callState.volunteerName,
++                elderName: callState.elderName,
++                role: activeView === "elderly" ? "elderly" : "volunteer"
++              });
++            }
++          } else if (callState.status === "idle" || !callState.status) {
++            if (inCall) {
++              setInCall(false);
++            }
++          }
++        }
++      } catch (err) {
++        console.error(err);
++      }
++    };
++
++    const interval = setInterval(syncState, 1000);
++    window.addEventListener("storage", syncState);
++    return () => {
++      clearInterval(interval);
++      window.removeEventListener("storage", syncState);
++    };
++  }, [inCall, activeView]);
++
++  // Handler Panggilan Dimulai
++  const handleStartCall = (role, volunteerName, elderName) => {
++    setCallSessionData({ role, volunteerName, elderName });
++    setInCall(true);
++  };
++
++  // Handler Panggilan Berakhir
++  const handleEndCall = () => {
++    setInCall(false);
++    try {
++      localStorage.setItem("jembatan_generasi_call_state", JSON.stringify({
++        status: "idle",
++        elderId: null,
++        elderName: null,
++        volunteerName: null
++      }));
++    } catch (e) {
++      console.error(e);
++    }
++  };
++
++  // Reset Semua State Simulasi Demo
++  const handleResetDemo = () => {
++    try {
++      localStorage.removeItem("jembatan_generasi_call_state");
++      localStorage.removeItem("jembatan_generasi_online_elders");
++      localStorage.removeItem("jembatan_generasi_custom_elders");
++      localStorage.removeItem("jembatan_generasi_mood_stats");
++      localStorage.removeItem("jembatan_generasi_total_minutes");
++      localStorage.removeItem("jembatan_generasi_suggestions");
++      setInCall(false);
++      setActiveView("landing");
++      alert("Penyimpanan simulasi GenBridge berhasil dibersihkan!");
++      window.location.reload();
++    } catch (e) {
++      console.error(e);
++    }
++  };
++
++  // Kirim Form Saran
++  const handleSendSuggestion = (e) => {
++    e.preventDefault();
++    if (!suggestionText.trim()) {
++      alert("Harap isi saran Anda!");
++      return;
++    }
++    
++    try {
++      const stored = localStorage.getItem("jembatan_generasi_suggestions");
++      const list = stored ? JSON.parse(stored) : [];
++      list.push({
++        id: Date.now(),
++        name: suggestionName.trim() || "Anonim",
++        email: suggestionEmail.trim() || "-",
++        text: suggestionText.trim(),
++        date: new Date().toLocaleDateString("id-ID")
++      });
++      localStorage.setItem("jembatan_generasi_suggestions", JSON.stringify(list));
++    } catch (e) {
++      console.error(e);
++    }
++
++    setSuggestionSubmitted(true);
++    setSuggestionName("");
++    setSuggestionEmail("");
++    setSuggestionText("");
++    
++    setTimeout(() => {
++      setSuggestionSubmitted(false);
++    }, 4000);
++  };
++
++  // RENDER LOADING SCREEN TRANSISI
++  if (isLoading) {
++    return (
++      <div 
++        className={`fixed inset-0 z-50 bg-slate-50 flex flex-col items-center justify-center transition-opacity duration-700 pointer-events-none ${
++          fadeLoading ? "opacity-0" : "opacity-100"
++        }`}
++      >
++        <div className="max-w-md w-full px-8 text-center space-y-8 pointer-events-auto">
++          {/* Logo Jembatan GenBridge Berdenyut */}
++          <div className="relative w-40 h-24 mx-auto flex items-center justify-center">
++            {/* Ping animation rings */}
++            <div className="absolute w-24 h-24 rounded-full bg-relawan-primary/5 animate-ping duration-1000"></div>
++            <div className="absolute w-32 h-32 rounded-full bg-lansia-primary/5 animate-ping duration-1000 delay-300"></div>
++            
++            {/* Center premium SVG logo */}
++            <div className="w-32 h-16 relative z-10 animate-pulse flex items-center justify-center">
++              <svg className="w-full h-full" viewBox="0 0 44 20" fill="none" xmlns="http://www.w3.org/2000/svg">
++                <defs>
++                  <linearGradient id="loadingLogoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
++                    <stop offset="0%" stopColor="#D35F2D" />
++                    <stop offset="100%" stopColor="#4A6D88" />
++                  </linearGradient>
++                  <filter id="loadingLogoShadow" x="-20%" y="-20%" width="140%" height="140%">
++                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#D35F2D" floodOpacity="0.25" />
++                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#4A6D88" floodOpacity="0.25" />
++                  </filter>
++                </defs>
++                <path d="M8 13 C 12 3, 32 3, 36 13" stroke="url(#loadingLogoGrad)" strokeWidth="3.5" strokeLinecap="round" fill="none" filter="url(#loadingLogoShadow)"/>
++                <circle cx="8" cy="13" r="5.5" fill="#D35F2D" filter="url(#loadingLogoShadow)"/>
++              </svg>
++            </div>
++          </div>
++          
++          <div className="space-y-2">
++            <p className="text-slate-500 font-medium text-sm animate-pulse italic">
++              {loadingQuote}
++            </p>
++          </div>
++        </div>
++      </div>
++    );
++  }
++
++  // RENDER JIKA SEDANG DALAM PANGGULAN SIMULASI (VIDEO CALL SCREEN)
++  if (inCall) {
++    return (
++      <CallSession
++        role={callSessionData.role}
++        activeUser={callSessionData.role === "elderly" ? callSessionData.elderName : callSessionData.volunteerName}
++        partnerName={callSessionData.role === "elderly" ? callSessionData.volunteerName : callSessionData.elderName}
++        onEndCall={handleEndCall}
++      />
++    );
++  }
++
++  // Helper render tombol kembali ke Home saat berada di dashboard
++  function renderFloatingHomeButton() {
++    return (
++      <button
++        onClick={() => {
++          setActiveView("landing");
++          setInCall(false);
++          if (typeof window !== "undefined") {
++            window.history.pushState({}, "", "/");
++          }
++        }}
++        className="fixed bottom-6 left-6 z-45 bg-white/80 backdrop-blur-md hover:bg-white border border-slate-200/80 text-slate-700 hover:text-relawan-primary font-bold text-xs py-3 px-5 rounded-full shadow-lg hover:shadow-xl flex items-center gap-2 transition-all hover:scale-103 active:scale-97 cursor-pointer"
++        title={t("back_to_home")}
++      >
++        <ArrowLeft className="w-4 h-4 text-relawan-primary transition-transform group-hover:-translate-x-0.5" />
++        <span>{t("back_to_home")}</span>
++      </button>
++    );
++  }
++
++  // RENDER DASHBOARD LANSIA
++  if (activeView === "elderly") {
++    return (
++      <div className="relative">
++        <ElderlyDashboard onStartCallSession={(volName, eldName) => handleStartCall("elderly", volName, eldName)} />
++        {renderFloatingHomeButton()}
++      </div>
++    );
++  }
++
++  // RENDER DASHBOARD RELAWAN / PEMUDA
++  if (activeView === "volunteer") {
++    return (
++      <div className="relative">
++        <VolunteerDashboard onStartCallSession={(volName, eldName) => handleStartCall("volunteer", volName, eldName)} />
++        {renderFloatingHomeButton()}
++      </div>
++    );
++  }
++
++  // RENDER UTAMA: LANDING PAGE
++  const activePantiList = getPantiList();
++  const currentPanti = activePantiList[selectedPantiIndex] || activePantiList[0] || null;
++  const mapSearchQuery = currentPanti 
++    ? `${currentPanti.name} ${currentPanti.address}`
++    : (userLocation && userLocation.startsWith("Lokasi Saya") && gpsCoords
++        ? `${gpsCoords.lat},${gpsCoords.lon}`
++        : (userLocation  })}
++              </div>
++
++              {/* Kanan: Google Maps Riil Interaktif */}
++              <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-[2rem] p-4 flex flex-col justify-between overflow-hidden relative shadow-md min-h-[400px]">
++                {/* Header peta */}
++                <div className="relative z-10 flex justify-between items-center bg-slate-50 border border-slate-100 px-4 py-2.5 rounded-xl text-[10px] text-slate-700 font-extrabold shadow-sm">
++                  <span className="flex items-center gap-1.5">
++                    ≡ƒù║∩╕Å {lang === "ID" ? "GOOGLE MAPS LIVE" : "LIVE GOOGLE MAPS"}
++                  </span>
++                  <span className="flex items-center gap-1.5 text-emerald-600 animate-pulse whitespace-nowrap">
++                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
++                    ONLINE & SYNCED
++                  </span>
++                </div>
++
++                {/* Google Maps Iframe */}
++                <div className="relative flex-grow rounded-2xl overflow-hidden border border-slate-150 bg-slate-100 min-h-[280px] mt-3 shadow-inner">
++                  <iframe
++                    title="Real-Time Google Maps View"
++                    width="100%"
++                    height="100%"
++                    style={{ border: 0 }}
++                    loading="lazy"
++                    allowFullScreen
++                    referrerPolicy="no-referrer-when-downgrade"
++                    src={`https://maps.google.com/maps?q=${encodeURIComponent(mapSearchQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
++                    className="absolute inset-0 w-full h-full"
++                  ></iframe>
++                </div>
++
++                {/* Footer peta */}
++                <div className="relative z-10 text-[10px] text-slate-500 font-bold text-left pt-3 mt-1 flex justify-between items-center border-t border-slate-100">
++                  <span className="truncate max-w-[80%]">≡ƒôì {currentPanti ? currentPanti.address : (userLocation || "Indonesia")}</span>
++                  <span className="text-relawan-primary font-black uppercase tracking-wider text-[9px] whitespace-nowrap">Google Maps</span>
++                </div>
++              </div>
++            </div>
++          ) : (
++            <div className="bg-white border border-slate-200 p-12 rounded-[2.5rem] text-center space-y-4 shadow-sm flex flex-col items-center font-sans">
++              <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-3xl shadow-sm">
++                ≡ƒôì
++              </div>
++              <h3 className="text-lg font-bold text-slate-800">{lang === "ID" ? "Belum Ada Lokasi Terpilih" : "No Location Selected"}</h3>
++              <p className="text-xs text-slate-500 max-w-sm mx-auto font-semibold">
++                {lang === "ID" 
++                  ? "Klik tombol 'Gunakan Lokasi Saya' atau pilih kota pada dropdown di atas untuk memindai panti jompo terdekat." 
++                  : "Click 'Use My Location' or choose a city from the dropdown above to scan for nearby nursing homes."}
++              </p>
++            </div>
++          )}
++        </div>
++      </section>
++
++      {/* Entry Cards (Pilihan Peran) */}
++      <section id="cara-kerja" className="py-20 px-6 md:px-12 max-w-7xl mx-auto w-full">
++        <div className="text-center max-w-2xl mx-auto mb-16">
++          <h2 className="font-display font-black text-3xl md:text-4xl text-slate-950">
++            {t("roles_title")}
++          </h2>
++          <p className="text-slate-500 text-sm mt-3 font-semibold">
++            {t("roles_subtitle")}
++          </p>
++        </div>
++
++        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
++          
++          {/* Card Peran LANSIA (Aksesibel, Oranye) */}
++          <div className="bg-amber-50/20 hover:bg-amber-50/50 rounded-[2.5rem] border-3 border-orange-200/50 hover:border-lansia-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
++            <div>
++              <div className="w-16 h-16 rounded-2xl bg-grad-lansia flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">
++                ≡ƒæ╡
++              </div>
++              <h3 className="text-2xl md:text-3xl font-black font-display text-orange-950">
++                {t("role_elder_title")}
++              </h3>
++              <p className="text-slate-700 font-semibold text-base mt-4 leading-relaxed">
++                {t("role_elder_desc")}
++              </p>
++              
++              <ul className="mt-6 space-y-2.5 text-slate-600 text-sm font-medium">
++                <li className="flex items-center gap-2">
++                  <span className="text-lansia-primary font-bold">Γ£ô</span> {t("role_elder_f1")}
++                </li>
++                <li className="flex items-center gap-2">
++                  <span className="text-lansia-primary font-bold">Γ£ô</span> {t("role_elder_f2")}
++                </li>
++                <li className="flex items-center gap-2">
++                  <span className="text-lansia-primary font-bold">Γ£ô</span> {t("role_elder_f3")}
++                </li>
++              </ul>
++            </div>
++            
++            <button
++              onClick={() => setActiveView("elderly")}
++              className="mt-8 w-full bg-lansia-primary hover:bg-lansia-primary-hover text-white font-black text-lg py-4 rounded-2xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+             >
+-              Templates
+-            </a>{" "}
+-            or the{" "}
+-            <a
+-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+-              className="font-medium text-zinc-950 dark:text-zinc-50"
++              <span>{t("role_elder_cta")}</span>
++              <span>ΓåÆ</span>
++            </button>
++          </div>
++
++          {/* Card Peran RELAWAN & PEMUDA (Modern, Indigo/Purple) */}
++          <div className="bg-slate-50 hover:bg-slate-100/50 rounded-[2.5rem] border-3 border-slate-200 hover:border-relawan-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
++            <div>
++              <div className="w-16 h-16 rounded-2xl bg-grad-relawan flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">
++                ≡ƒÜÇ
++              </div>
++              <h3 className="text-2xl md:text-3xl font-black font-display text-slate-900">
++                {t("role_volunteer_title")}
++              </h3>
++              <p className="text-slate-700 font-semibold text-base mt-4 leading-relaxed">
++                {t("role_volunteer_desc")}
++              </p>
++
++              <ul className="mt-6 space-y-2.5 text-slate-600 text-sm font-medium">
++                <li className="flex items-center gap-2">
++                  <span className="text-relawan-primary font-bold">Γ£ô</span> {t("role_volunteer_f1")}
++                </li>
++                <li className="flex items-center gap-2">
++                  <span className="text-relawan-primary font-bold">Γ£ô</span> {t("role_volunteer_f2")}
++                </li>
++                <li className="flex items-center gap-2">
++                  <span className="text-relawan-primary font-bold">Γ£ô</span> {t("role_volunteer_f3")}
++                </li>
++              </ul>
++            </div>
++
++            <button
++              onClick={() => setActiveView("volunteer")}
++              className="mt-8 w-full bg-relawan-primary hover:bg-relawan-primary-hover text-white font-black text-lg py-4 rounded-2xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+             >
+-              Learning
+-            </a>{" "}
+-            center.
++              <span>{t("role_volunteer_cta")}</span>
++              <span>ΓåÆ</span>
++            </button>
++          </div>
++        </div>
++      </section>
++
++      {/* Keamanan & Kepercayaan Komersial */}
++      <section className="bg-white py-16 px-6 md:px-12 border-t border-b border-slate-200">
++        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
++          <div className="flex gap-4">
++            <div className="w-12 h-12 rounded-2xl bg-relawan-primary/10 border border-relawan-primary/20 flex items-center justify-center text-relawan-primary flex-shrink-0">
++              <ShieldCheck className="w-6 h-6" />
++            </div>
++            <div>
++              <h4 className="font-extrabold text-slate-900 text-base">{t("trust_ktp_title")}</h4>
++              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_ktp_desc")}</p>
++            </div>
++          </div>
++          <div className="flex gap-4">
++            <div className="w-12 h-12 rounded-2xl bg-slate-105 border border-slate-200 flex items-center justify-center text-slate-700 flex-shrink-0">
++              <Smile className="w-6 h-6" />
++            </div>
++            <div>
++              <h4 className="font-extrabold text-slate-900 text-base">{t("trust_mood_title")}</h4>
++              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_mood_desc")}</p>
++            </div>
++          </div>
++          <div className="flex gap-4">
++            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
++              <HeartHandshake className="w-6 h-6" />
++            </div>
++            <div>
++              <h4 className="font-extrabold text-slate-900 text-base">{t("trust_csr_title")}</h4>
++              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_csr_desc")}</p>
++            </div>
++          </div>
++        </div>
++      </section>
++
++      {/* SEKSI LAPORAN KRISIS GLOBAL KESEHATAN MENTAL */}
++      <section className="py-20 px-6 md:px-12 bg-white/70 border-b border-slate-200/50 relative overflow-hidden">
++        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[500px] h-[250px] rounded-full bg-purple-500/5 blur-[120px] -z-10 animate-pulse"></div>
++        <div className="max-w-7xl mx-auto space-y-12 font-sans">
++          <div className="text-center max-w-2xl mx-auto space-y-3">
++            <span className="bg-purple-100 border border-purple-250 text-purple-700 text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block font-sans">
++              {lang === "ID" ? "Krisis Global Real-Time" : "Real-Time Global Crisis"}
++            </span>
++            <h2 className="font-display font-black text-3xl md:text-4xl text-slate-900 leading-tight">
++              {lang === "ID" ? "Fakta Internasional: Kesehatan Mental & Kesepian" : "International Facts: Mental Health & Loneliness"}
++            </h2>
++            <p className="text-slate-505 text-sm font-semibold max-w-lg mx-auto leading-relaxed">
++              {lang === "ID" 
++                ? "Isolasi sosial lansia dan beban mental generasi muda merupakan krisis global tersembunyi yang saling membutuhkan penyembuhan."
++                : "Elderly social isolation and youth mental burden are hidden global crises that mutually require healing."}
++            </p>
++          </div>
++
++          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
++            {/* Krisis Kesepian Lansia */}
++            <div className="bg-white/80 border border-slate-200/80 rounded-3xl p-8 hover:shadow-md transition-all flex flex-col justify-between items-center text-center space-y-6">
++              <div className="relative w-24 h-24 flex items-center justify-center">
++                {/* Visual circular progress bar */}
++                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
++                  <path className="text-slate-100" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
++                  <path className="text-lansia-primary" strokeDasharray="25, 100" strokeWidth="3.2" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
++                </svg>
++                <div className="absolute font-black text-2xl text-slate-800 font-sans">25%</div>
++              </div>
++              <div className="space-y-2">
++                <h4 className="font-extrabold text-slate-900 text-base font-sans">{lang === "ID" ? "Kesepian Akut Lansia" : "Elderly Acute Loneliness"}</h4>
++                <p className="text-xs text-slate-500 leading-relaxed font-semibold">
++                  {lang === "ID" 
++                    ? "Laporan WHO menunjukkan bahwa 1 dari 4 orang tua secara global hidup terisolasi secara sosial, memicu risiko demensia hingga 50%." 
++                    : "WHO reports indicate that 1 in 4 seniors globally live socially isolated, increasing dementia risk by up to 50%."}
++                </p>
++              </div>
++              <span className="text-[10px] text-slate-405 font-extrabold tracking-wide uppercase font-sans">Sumber: World Health Org (WHO)</span>
++            </div>
++
++            {/* Krisis Stres Pemuda */}
++            <div className="bg-white/80 border border-slate-200/80 rounded-3xl p-8 hover:shadow-md transition-all flex flex-col justify-between items-center text-center space-y-6">
++              <div className="relative w-24 h-24 flex items-center justify-center">
++                {/* Visual circular progress bar */}
++                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
++                  <path className="text-slate-100" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
++                  <path className="text-indigo-650" strokeDasharray="72, 100" strokeWidth="3.2" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
++                </svg>
++                <div className="absolute font-black text-2xl text-slate-800 font-sans">72%</div>
++              </div>
++              <div className="space-y-2">
++                <h4 className="font-extrabold text-slate-900 text-base font-sans">{lang === "ID" ? "Stres & Burnout Pemuda" : "Youth Stress & Burnout"}</h4>
++                <p className="text-xs text-slate-500 leading-relaxed font-semibold font-sans">
++                  {lang === "ID" 
++                    ? "72% mahasiswa di era digital melaporkan kecemasan tinggi dan kelelahan mental konstan akibat tekanan akademis serta isolasi emosional." 
++                    : "72% of students in the digital era report high anxiety and constant burnout due to academic pressure and emotional isolation."}
++                </p>
++              </div>
++              <span className="text-[10px] text-slate-405 font-extrabold tracking-wide uppercase font-sans">Sumber: Harvard Health & CDC</span>
++            </div>
++
++            {/* Solusi Jembatan Generasi */}
++            <div className="bg-white/80 border border-slate-200/80 rounded-3xl p-8 hover:shadow-md transition-all flex flex-col justify-between items-center text-center space-y-6">
++              <div className="relative w-24 h-24 flex items-center justify-center">
++                {/* Visual circular progress bar */}
++                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
++                  <path className="text-slate-100" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
++                  <path className="text-relawan-accent" strokeDasharray="100, 100" strokeWidth="3.2" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
++                </svg>
++                <div className="absolute font-black text-2xl text-emerald-650 font-sans">Γ£ô</div>
++              </div>
++              <div className="space-y-2">
++                <h4 className="font-extrabold text-slate-900 text-base font-sans">{lang === "ID" ? "Kekuatan Mentorship Dua Arah" : "Two-Way Mentorship Impact"}</h4>
++                <p className="text-xs text-slate-500 leading-relaxed font-semibold font-sans">
++                  {lang === "ID" 
++                    ? "Interaksi lintas generasi menurunkan rasa depresi lansia sebesar 32% dan memberikan bimbingan ketahanan emosional bagi kaum muda." 
++                    : "Intergenerational interaction reduces seniors' depression rates by 32% and provides emotional resilience guidance for youth."}
++                </p>
++              </div>
++              <span className="text-[10px] text-slate-405 font-extrabold tracking-wide uppercase font-sans">Sumber: Journal of Social Medicine</span>
++            </div>
++          </div>
++        </div>
++      </section>
++
++      {/* BAGIAN SARAN & ASPIRASI (Feedback Section) */}
++      <section id="saran" className="py-20 px-6 md:px-12 bg-slate-100 border-b border-slate-200">
++        <div className="max-w-4xl mx-auto bg-white rounded-[2.5rem] border border-slate-200 p-8 md:p-12 shadow-md">
++          <div className="text-center max-w-xl mx-auto mb-8">
++            <span className="bg-relawan-primary/10 border border-relawan-primary/20 text-relawan-primary text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider">
++              {t("saran_badge")}
++            </span>
++            <h2 className="font-display font-black text-2xl md:text-3xl text-slate-900 mt-4">
++              {t("saran_title")}
++            </h2>
++            <p className="text-slate-500 text-xs mt-2">
++              {t("saran_desc")}
++            </p>
++          </div>
++
++          {suggestionSubmitted ? (
++            <div className="text-center py-10 space-y-4">
++              <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-400 flex items-center justify-center mx-auto text-emerald-600 animate-bounce">
++                <CheckCircle2 className="w-8 h-8" />
++              </div>
++              <h3 className="text-xl font-bold text-slate-900">{t("saran_success")}</h3>
++              <p className="text-slate-600 text-xs max-w-xs mx-auto">
++                {t("saran_success_desc")}
++              </p>
++            </div>
++          ) : (
++            <form onSubmit={handleSendSuggestion} className="space-y-4 text-xs font-semibold text-slate-700">
++              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
++                <div>
++                  <label className="block mb-1.5" htmlFor="sug-name">{t("saran_label_name")}</label>
++                  <input
++                     type="text"
++                     id="sug-name"
++                     value={suggestionName}
++                     onChange={(e) => setSuggestionName(e.target.value)}
++                     placeholder={t("saran_placeholder_name")}
++                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary font-medium"
++                  />
++                </div>
++                <div>
++                  <label className="block mb-1.5" htmlFor="sug-email">{t("saran_label_email")}</label>
++                  <input
++                     type="email"
++                     id="sug-email"
++                     value={suggestionEmail}
++                     onChange={(e) => setSuggestionEmail(e.target.value)}
++                     placeholder={t("saran_placeholder_email")}
++                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary font-medium"
++                  />
++                </div>
++              </div>
++
++              <div>
++                <label className="block mb-1.5" htmlFor="sug-text">{t("saran_label_text")}</label>
++                <textarea
++                  id="sug-text"
++                  value={suggestionText}
++                  onChange={(e) => setSuggestionText(e.target.value)}
++                  placeholder={t("saran_placeholder_text")}
++                  rows="4"
++                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-relawan-primary font-medium"
++                  required
++                />
++              </div>
++
++              <button
++                type="submit"
++                className="w-full bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md shadow-relawan-primary/10 active:scale-95 flex items-center justify-center gap-2 cursor-pointer text-sm"
++              >
++                <Send className="w-4 h-4" />
++                <span>{t("saran_btn")}</span>
++              </button>
++            </form>
++          )}
++        </div>
++      </section>
++
++      {/* Latar Belakang & Dampak Emosional */}
++      <section id="isu" className="bg-slate-950 text-white py-20 px-6 md:px-12 text-center border-b border-slate-900">
++        <div className="max-w-4xl mx-auto">
++          <Heart className="w-12 h-12 text-rose-500 fill-rose-500 mx-auto animate-pulse" />
++          <h2 className="text-3xl md:text-4xl font-extrabold font-display mt-4">
++            {t("mission_title")}
++          </h2>
++          <div className="w-20 h-1 bg-gradient-to-r from-lansia-primary to-relawan-primary mx-auto mt-4 rounded-full"></div>
++          
++          <p className="text-slate-400 mt-8 text-base md:text-lg leading-relaxed text-justify md:text-center">
++            {t("mission_desc")}
++          </p>
++          <p className="text-relawan-primary font-black mt-6 text-lg md:text-xl italic">
++            {t("mission_quote")}
+           </p>
+         </div>
+-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+-          <a
+-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
+-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-          >
+-            <Image
+-              className="dark:invert"
+-              src="/vercel.svg"
+-              alt="Vercel logomark"
+-              width={16}
+-              height={16}
+-            />
+-            Deploy Now
+-          </a>
+-          <a
+-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
+-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-          >
+-            Documentation
+-          </a>
++      </section>
++
++      {/* Footer Landing */}
++      <footer className="bg-slate-950 text-slate-600 text-center py-8 text-sm font-semibold border-t border-slate-900">
++        {t("footer_text")}
++      </footer>
++
++      {/* FLOATING WIDGET PEMBANTU DEMO */}
++      {showDemoPanel && (
++        <div className="fixed bottom-6 right-6 z-40 bg-slate-950/90 backdrop-blur-md border border-slate-800 rounded-3xl p-5 shadow-2xl max-w-sm text-white transition-all">
++          <div className="flex items-center justify-between gap-6 border-b border-slate-800 pb-2 mb-3">
++            <span className="font-extrabold text-xs text-relawan-primary flex items-center gap-1.5">
++              <Sparkles className="w-4 h-4 text-amber-400 animate-spin" />
++              {t("simulation_panel")}
++            </span>
++            <button
++              onClick={() => setShowDemoPanel(false)}
++              className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded cursor-pointer font-bold"
++            >
++              Tutup
++            </button>
++          </div>
++          
++          <p className="text-[10px] text-slate-400 leading-relaxed mb-4">
++            {t("simulation_desc")}
++          </p>
++
++          <div className="flex flex-col gap-2">
++            <button
++              onClick={() => {
++                setActiveView("elderly");
++                setInCall(false);
++              }}
++              className="w-full text-xs text-left font-bold bg-lansia-primary/20 text-lansia-primary border border-lansia-primary/30 hover:bg-lansia-primary/30 py-2.5 px-3 rounded-lg flex items-center justify-between cursor-pointer"
++            >
++              <span>{t("sim_mode_elder")}</span>
++              <span>≡ƒæ╡</span>
++            </button>
++            <button
++              onClick={() => {
++                setActiveView("volunteer");
++                setInCall(false);
++              }}
++              className="w-full text-xs text-left font-bold bg-relawan-primary/20 text-relawan-primary border border-relawan-primary/30 hover:bg-relawan-primary/30 py-2.5 px-3 rounded-lg flex items-center justify-between cursor-pointer"
++            >
++              <span>{t("sim_mode_volunteer")}</span>
++              <span>≡ƒÜÇ</span>
++            </button>
++            <button
++              onClick={handleResetDemo}
++              className="w-full text-xs text-left font-bold bg-lansia-red/20 text-lansia-red border border-lansia-red/30 hover:bg-lansia-red/30 py-2.5 px-3 rounded-lg flex items-center gap-2 cursor-pointer"
++            >
++              <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" />
++              <span>{t("sim_reset")}</span>
++            </button>
++          </div>
+         </div>
+-      </main>
++      )}
++
++      {/* Floating Demo Badge (if hidden) */}
++      {!showDemoPanel && (
++        <button
++          onClick={() => setShowDemoPanel(true)}
++          className="fixed bottom-6 right-6 z-40 bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold text-xs py-3 px-5 rounded-full shadow-xl flex items-center gap-2 transition-all hover:scale-105 active:scale-95 border border-relawan-primary/50 cursor-pointer"
++        >
++          <span>Panel Kontrol Simulasi ≡ƒ¢á∩╕Å</span>
++        </button>
++      )}
+     </div>
+   );
++
+ }

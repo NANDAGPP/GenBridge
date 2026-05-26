@@ -9,7 +9,7 @@ import { useLanguage } from "../../utils/useLanguage";
 import { HelpCircle, Info, Smile, ShieldCheck, Compass, UserRound } from "lucide-react";
 
 export default function PanduanPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeTab, setActiveTab] = useState("volunteer"); // volunteer, elder
   const [openFaq, setOpenFaq] = useState(null);
 
@@ -45,6 +45,7 @@ export default function PanduanPage() {
 
   return (
     <div className="page-shell">
+      <title>{lang === "ID" ? "Panduan Pengguna - GenBridge" : "User Guide - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("guide_badge")} title={t("guide_title")} description={t("guide_desc")} />
 

@@ -1,0 +1,79 @@
+﻿Created At: 2026-05-25T06:18:08Z
+Completed At: 2026-05-25T06:18:10Z
+File Path: `file:///d:/Proyek%20Baru%20AntiGrav13052026/PROJECT%20LANSIA%20MEI%202026/src/app/page.js`
+Total Lines: 1182
+Total Bytes: 61585
+Showing lines 530 to 830
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+530:   // RENDER DASHBOARD LANSIA
+531:   if (activeView === "elderly") {
+532:     return (
+533:       <div className="relative">
+534:         <ElderlyDashboard onStartCallSession={(volName, eldName) => handleStartCall("elderly", volName, eldName)} />
+535:         {renderFloatingHomeButton()}
+536:       </div>
+537:     );
+538:   }
+539: 
+540:   // RENDER DASHBOARD RELAWAN / PEMUDA
+541:   if (activeView === "volunteer") {
+542:     return (
+543:       <div className="relative">
+544:         <VolunteerDashboard onStartCallSession={(volName, eldName) => handleStartCall("volunteer", volName, eldName)} />
+545:         {renderFloatingHomeButton()}
+546:       </div>
+547:     );
+548:   }
+549: 
+550:   // RENDER UTAMA: LANDING PAGE
+551:   const activePantiList = getPantiList();
+552:   const currentPanti = activePantiList[selectedPantiIndex] || activePantiList[0] || null;
+553:   const mapSearchQuery = currentPanti 
+554:     ? (userLocation && userLocation.startsWith("Lokasi Saya") && gpsCoords
+555:         ? `${gpsCoords.lat},${gpsCoords.lon}`
+556:         : `${currentPanti.name} ${currentPanti.address}`)
+557:     : (userLocation || "Indonesia");
+558: 
+559:   return (
+560:     <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+561:       {/* Navbar */}
+562:       <Navbar />
+563: 
+564:       {/* Hero Section */}
+565:       <section className="relative overflow-hidden py-24 px-6 md:px-12 border-b border-slate-200/60 z-10">
+566:         {/* Background Grid Pattern & Base Backdrop */}
+567:         
+<truncated 15702 bytes>
+nter justify-center text-3xl shadow-sm">
+801:                 ðŸ“
+802:               </div>
+803:               <h3 className="text-lg font-bold text-slate-800">{lang === "ID" ? "Belum Ada Lokasi Terpilih" : "No Location Selected"}</h3>
+804:               <p className="text-xs text-slate-500 max-w-sm mx-auto font-semibold">
+805:                 {lang === "ID" 
+806:                   ? "Klik tombol 'Gunakan Lokasi Saya' atau pilih kota pada dropdown di atas untuk memindai panti jompo terdekat." 
+807:                   : "Click 'Use My Location' or choose a city from the dropdown above to scan for nearby nursing homes."}
+808:               </p>
+809:             </div>
+810:           )}
+811:         </div>
+812:       </section>
+813: 
+814:       {/* Entry Cards (Pilihan Peran) */}
+815:       <section id="cara-kerja" className="py-20 px-6 md:px-12 max-w-7xl mx-auto w-full">
+816:         <div className="text-center max-w-2xl mx-auto mb-16">
+817:           <h2 className="font-display font-black text-3xl md:text-4xl text-slate-950">
+818:             {t("roles_title")}
+819:           </h2>
+820:           <p className="text-slate-500 text-sm mt-3 font-semibold">
+821:             {t("roles_subtitle")}
+822:           </p>
+823:         </div>
+824: 
+825:         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+826:           
+827:           {/* Card Peran LANSIA (Aksesibel, Oranye) */}
+828:           <div className="bg-amber-50/20 hover:bg-amber-50/50 rounded-[2.5rem] border-3 border-orange-200/50 hover:border-lansia-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
+829:             <div>
+830:               <div className="w-16 h-16 rounded-2xl bg-grad-lansia flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+

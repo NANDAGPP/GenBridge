@@ -10,7 +10,7 @@ import { useLanguage } from "../../utils/useLanguage";
 import { HeartHandshake, Smile, Globe } from "lucide-react";
 
 export default function TentangPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const crisisStats = [
     { value: t("about_crisis_stat1_val"), title: t("about_crisis_stat1_title"), desc: t("about_crisis_stat1_desc"), color: "text-lansia-primary" },
@@ -26,6 +26,7 @@ export default function TentangPage() {
 
   return (
     <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+      <title>{lang === "ID" ? "Tentang Kami - GenBridge" : "About Us - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("about_badge")} title={t("about_title")} description={t("about_desc")} />
 

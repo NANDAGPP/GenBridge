@@ -522,11 +522,53 @@ export default function Home() {
           fadeLoading ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
-        <div className="max-w-sm px-8 text-center space-y-6">
-          <div className="mx-auto h-1 w-24 overflow-hidden rounded-full bg-slate-200">
+        <div className="max-w-md w-full px-8 text-center space-y-8 flex flex-col items-center animate-fade-in">
+          {/* Logo Jembatan GenBridge Berdenyut */}
+          <div className="relative w-40 h-24 flex items-center justify-center">
+            {/* Ping animation rings */}
+            <div className="absolute w-24 h-24 rounded-full bg-relawan-primary/5 animate-ping duration-1000"></div>
+            <div className="absolute w-32 h-32 rounded-full bg-lansia-primary/5 animate-ping duration-1000 delay-300"></div>
+            
+            {/* Center premium SVG logo */}
+            <div className="w-32 h-16 relative z-10 animate-pulse flex items-center justify-center">
+              <svg className="w-full h-full" viewBox="0 0 44 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="loadingLogoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#D35F2D" />
+                    <stop offset="100%" stopColor="#4F46E5" />
+                  </linearGradient>
+                  <filter id="loadingLogoShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#D35F2D" floodOpacity="0.25" />
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#4F46E5" floodOpacity="0.25" />
+                  </filter>
+                </defs>
+                <path d="M8 13 C 12 3, 32 3, 36 13" stroke="url(#loadingLogoGrad)" strokeWidth="3.5" strokeLinecap="round" fill="none" filter="url(#loadingLogoShadow)"/>
+                <circle cx="8" cy="13" r="5.5" fill="#D35F2D" filter="url(#loadingLogoShadow)"/>
+                <circle cx="36" cy="13" r="5.5" fill="#4F46E5" filter="url(#loadingLogoShadow)"/>
+              </svg>
+            </div>
+          </div>
+
+          {/* Nama Brand */}
+          <div className="flex flex-col items-center -mt-4">
+            <div className="flex items-baseline leading-none">
+              <span className="font-extrabold font-display text-2xl tracking-tight text-slate-900">gen</span>
+              <span className="font-black font-display text-2xl tracking-tight text-relawan-primary">bridge</span>
+            </div>
+            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1.5">
+              Connecting Generations
+            </span>
+          </div>
+          
+          {/* Progress Bar */}
+          <div className="mx-auto h-1 w-28 overflow-hidden rounded-full bg-slate-200">
             <div className="h-full rounded-full bg-relawan-primary animate-progress" />
           </div>
-          <p className="text-sm text-slate-600 leading-relaxed">{loadingQuote}</p>
+
+          {/* Kutipan */}
+          <p className="text-sm text-slate-500 font-medium italic max-w-sm leading-relaxed">
+            {loadingQuote}
+          </p>
         </div>
       </div>
     );
@@ -595,6 +637,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50/70 flex flex-col font-sans selection:bg-relawan-primary selection:text-white relative">
+      <title>
+        {activeView === "elderly"
+          ? `${t("role_elder_title")} - GenBridge`
+          : activeView === "volunteer"
+          ? `${t("role_volunteer_title")} - GenBridge`
+          : "GenBridge - Hubungkan Kesepian Lansia & Stres Pemuda"}
+      </title>
       <Navbar />
 
       <section className="relative overflow-hidden py-32 px-6 md:px-12 border-b border-slate-200/60 z-10 flex items-center justify-center min-h-[90vh]">

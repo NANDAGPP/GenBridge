@@ -82,7 +82,9 @@ export default function GaleriPage() {
     try {
       const stored = localStorage.getItem("genbridge_custom_gallery_stories");
       if (stored) {
-        setCustomStories(JSON.parse(stored));
+        setTimeout(() => {
+          setCustomStories(JSON.parse(stored));
+        }, 0);
       }
     } catch (e) {
       console.error("Gagal memuat galeri kustom:", e);
@@ -422,6 +424,7 @@ export default function GaleriPage() {
 
   return (
     <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+      <title>{lang === "ID" ? "Galeri Cerita - GenBridge" : "Story Gallery - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("gallery_badge")} title={t("gallery_title")} description={t("gallery_desc")} accent="lansia" />
 

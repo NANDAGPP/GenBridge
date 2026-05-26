@@ -261,6 +261,7 @@ export default function SponsorPage() {
 
   return (
     <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+      <title>{lang === "ID" ? "Sponsor CSR - GenBridge" : "CSR Sponsorship - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("sponsor_badge")} title={t("sponsor_title")} description={t("sponsor_desc")} />
 

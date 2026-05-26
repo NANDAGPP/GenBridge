@@ -250,6 +250,7 @@ export default function DindingKebijaksanaanPage() {
 
   return (
     <div className="page-shell">
+      <title>{lang === "ID" ? "Dinding Kebijaksanaan - GenBridge" : "Wall of Wisdom - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("wisdom_badge")} title={t("wisdom_title")} description={t("wisdom_desc")} />
 

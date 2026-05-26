@@ -190,6 +190,7 @@ export default function SaranPage() {
 
   return (
     <div className="min-h-screen bg-relawan-bg flex flex-col font-sans selection:bg-relawan-primary selection:text-white">
+      <title>{lang === "ID" ? "Kotak Saran - GenBridge" : "Suggestion Box - GenBridge"}</title>
       <Navbar />
       <PageHero badge={t("saran_box_badge")} title={t("saran_box_title")} description={t("saran_box_desc")} />
 
