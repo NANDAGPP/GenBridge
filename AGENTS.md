@@ -20,7 +20,16 @@ GenBridge (Jembatan Generasi) is a fully client-side Next.js 16 app (no backend/
 
 - Package manager is **npm** (lockfile: `package-lock.json`).
 - Node.js v22+ is available in the environment.
-- No environment variables or secrets are required — the app is entirely client-side.
-- Multi-tab testing: The simulated video call feature uses `localStorage` events for cross-tab communication. Open two browser tabs to test the full call flow.
+- Multi-tab testing: The video call uses WebRTC with a Socket.IO signaling server. Open two browser tabs (one as elderly, one as volunteer) to test the full call flow.
 - The app uses Tailwind CSS v4 via `@tailwindcss/postcss` — there is no `tailwind.config.js`; configuration is in CSS files.
 - Next.js 16.2.6 uses Turbopack by default for both dev and build.
+
+### Backend (Signaling Server)
+
+- Location: `server/` directory
+- Stack: Express + Socket.IO (WebSocket-based WebRTC signaling)
+- Install: `cd server && npm install`
+- Run: `cd server && npm run dev` (starts on port 3001)
+- Health check: `curl http://localhost:3001/health`
+- Set `NEXT_PUBLIC_SIGNALING_URL=http://localhost:3001` in `.env.local` (already in `.env.example`)
+- The signaling server is required for real WebRTC peer-to-peer video calls between tabs/devices. Without it, the call UI still works but without remote stream.

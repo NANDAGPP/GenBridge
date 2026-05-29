@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { PhoneOff, Mic, MicOff, Video, VideoOff, Volume2, Clock, User, Heart, Star, Smile } from "lucide-react";
+import { PhoneOff, Mic, MicOff, Video, VideoOff, Volume2, Clock, User, Heart, Star, Smile, Wifi, WifiOff } from "lucide-react";
 import { useLanguage } from "../utils/useLanguage";
+import { useWebRTC } from "../utils/useWebRTC";
 
-export default function CallSession({ role, activeUser, partnerName, onEndCall }) {
+export default function CallSession({ role, activeUser, partnerName, onEndCall, roomId }) {
   const { t, lang } = useLanguage();
   const [isMuted, setIsMuted] = useState(false);
   const [isVideoOff, setIsVideoOff] = useState(false);
   const [callDuration, setCallDuration] = useState(0);
-  const [webcamStream, setWebcamStream] = useState(null);
   const [audioContext, setAudioContext] = useState(null);
   
   // Feedback states (Mood Tracker pasca panggilan)
@@ -17,6 +17,23 @@ export default function CallSession({ role, activeUser, partnerName, onEndCall }
   const [selectedMood, setSelectedMood] = useState("");
   
   const localVideoRef = useRef(null);
+  const remoteVideoRef = useRef(null);
+
+  const {
+    localStream,
+    remoteStream,
+    connectionState,
+    isConnected,
+    remoteUser,
+    endCall: webrtcEndCall,
+    toggleMute: webrtcToggleMute,
+    toggleVideo: webrtcToggleVideo,
+  } = useWebRTC({
+    roomId: roomId || "genbridge-fallback-room",
+    userName: activeUser || "User",
+    role: role || "volunteer",
+    enabled: !showFeedback,
+  });
 
   // Web Audio API Beeps untuk Sound Effect
   const playBeep = (frequency, duration) => {
@@ -59,46 +76,33 @@ export default function CallSession({ role, activeUser, partnerName, onEndCall }
     return () => clearInterval(timer);
   }, [showFeedback]);
 
-  // Nyalakan Kamera Lokal (Webcam)
+  // Attach local stream from WebRTC hook to video element
   useEffect(() => {
-    let activeStream = null;
-    async function startWebcam() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: true,
-          audio: true,
-        });
-        activeStream = stream;
-        setWebcamStream(stream);
-        if (localVideoRef.current) {
-          localVideoRef.current.srcObject = stream;
-        }
-      } catch (err) {
-        console.warn("Kamera tidak dapat diakses:", err);
-      }
+    if (localStream && localVideoRef.current) {
+      localVideoRef.current.srcObject = localStream;
     }
-    startWebcam();
+  }, [localStream]);
 
+  // Attach remote stream to remote video element
+  useEffect(() => {
+    if (remoteStream && remoteVideoRef.current) {
+      remoteVideoRef.current.srcObject = remoteStream;
+    }
+  }, [remoteStream]);
+
+  // Play beep on call start
+  useEffect(() => {
     setTimeout(() => {
       playBeep(600, 0.15);
     }, 0);
     setTimeout(() => playBeep(800, 0.2), 150);
-
-    return () => {
-      if (activeStream) {
-        activeStream.getTracks().forEach((track) => track.stop());
-      }
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Pemicu Selesai Panggilan (Hamp-up)
+  // Pemicu Selesai Panggilan
   const triggerEndCall = () => {
     playBeep(400, 0.3);
-    if (webcamStream) {
-      webcamStream.getTracks().forEach((track) => track.stop());
-    }
-    // Beralih ke layar Feedback / Mood Tracker
+    webrtcEndCall();
     setShowFeedback(true);
   };
 
@@ -144,23 +148,17 @@ export default function CallSession({ role, activeUser, partnerName, onEndCall }
   };
 
   const toggleMute = () => {
-    setIsMuted(!isMuted);
+    const newMuted = !isMuted;
+    setIsMuted(newMuted);
     playBeep(isMuted ? 520 : 440, 0.08);
-    if (webcamStream) {
-      webcamStream.getAudioTracks().forEach((track) => {
-        track.enabled = isMuted;
-      });
-    }
+    webrtcToggleMute(newMuted);
   };
 
   const toggleVideo = () => {
-    setIsVideoOff(!isVideoOff);
+    const newVideoOff = !isVideoOff;
+    setIsVideoOff(newVideoOff);
     playBeep(isVideoOff ? 580 : 480, 0.08);
-    if (webcamStream) {
-      webcamStream.getVideoTracks().forEach((track) => {
-        track.enabled = isVideoOff;
-      });
-    }
+    webrtcToggleVideo(newVideoOff);
   };
 
   // SCREEN 1: MOOD TRACKER FEEDBACK (SURVEI PASCA PANGGULAN)
@@ -284,37 +282,43 @@ export default function CallSession({ role, activeUser, partnerName, onEndCall }
 
         {/* Video / Feed Panggilan */}
         <div className="my-6 grid grid-cols-1 md:grid-cols-2 gap-6 flex-grow">
-          {/* Layar Relawan (Teman Cerita) */}
+          {/* Layar Relawan (Teman Cerita) — Remote stream */}
           <div className="relative rounded-2xl bg-slate-900 overflow-hidden shadow-lg min-h-[300px] flex items-center justify-center border border-slate-800">
-            {isVideoOff ? (
-              <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm z-10 flex items-center justify-center">
-                <span className="text-xl font-bold text-white bg-black/60 px-6 py-3 rounded-full">{t("call_video_off_overlay")}</span>
+            {remoteStream ? (
+              <video
+                ref={remoteVideoRef}
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="flex flex-col items-center text-center p-8 z-0">
+                <div className="w-28 h-28 rounded-full bg-orange-600 border-4 border-white flex items-center justify-center shadow-lg mb-6 animate-pulse">
+                  <User className="w-16 h-16 text-white" />
+                </div>
+                <p className="text-2xl font-bold text-white">{partnerName}</p>
+                
+                {/* Simulated Wave */}
+                <div className="mt-4 flex gap-1 justify-center items-end h-8">
+                  <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0s] h-6"></div>
+                  <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0.15s] h-10"></div>
+                  <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0.3s] h-8"></div>
+                  <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0.45s] h-11"></div>
+                </div>
+                <p className="text-white/80 font-semibold mt-4 text-lg">
+                  {isConnected ? t("call_listening") : (lang === "ID" ? "Menunggu koneksi..." : "Waiting for connection...")}
+                </p>
               </div>
-            ) : null}
-            
-            <div className="flex flex-col items-center text-center p-8 z-0">
-              <div className="w-28 h-28 rounded-full bg-orange-600 border-4 border-white flex items-center justify-center shadow-lg mb-6 animate-pulse">
-                <User className="w-16 h-16 text-white" />
-              </div>
-              <p className="text-2xl font-bold text-white">{partnerName}</p>
-              
-              {/* Simulated Wave */}
-              <div className="mt-4 flex gap-1 justify-center items-end h-8">
-                <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0s] h-6"></div>
-                <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0.15s] h-10"></div>
-                <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0.3s] h-8"></div>
-                <div className="w-1.5 bg-orange-500 rounded-full animate-[pulse_1s_infinite_0.45s] h-11"></div>
-              </div>
-              <p className="text-white/80 font-semibold mt-4 text-lg">{t("call_listening")}</p>
-            </div>
-            <div className="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow">
+            )}
+            <div className="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow flex items-center gap-1.5">
+              {isConnected ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
               {t("call_label_partner")}
             </div>
           </div>
 
-          {/* Layar Lansia (Diri Sendiri) */}
+          {/* Layar Lansia (Diri Sendiri) — Local stream */}
           <div className="relative rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-lg min-h-[300px] flex items-center justify-center">
-            {webcamStream && !isVideoOff ? (
+            {localStream && !isVideoOff ? (
               <video
                 ref={localVideoRef}
                 autoPlay
@@ -416,27 +420,39 @@ export default function CallSession({ role, activeUser, partnerName, onEndCall }
       {/* Grid Video Call */}
       <main className="flex-grow p-6 flex flex-col justify-center max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 aspect-video max-h-[600px] w-full">
-          {/* Lansia View */}
+          {/* Lansia Remote View */}
           <div className="relative rounded-2xl bg-slate-950 overflow-hidden border border-slate-800 shadow-2xl flex items-center justify-center">
-            <div className="text-center p-8 z-10 flex flex-col items-center">
-              <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full border-4 border-slate-700 bg-relawan-primary shadow-lg">
-                <span className="text-white text-4xl font-extrabold select-none">
-                  {partnerName ? partnerName.charAt(0) : "L"}
-                </span>
+            {remoteStream ? (
+              <video
+                ref={remoteVideoRef}
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="text-center p-8 z-10 flex flex-col items-center">
+                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full border-4 border-slate-700 bg-relawan-primary shadow-lg">
+                  <span className="text-white text-4xl font-extrabold select-none">
+                    {partnerName ? partnerName.charAt(0) : "L"}
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold font-display text-white">{partnerName || "Kakek Budi"}</h3>
+                <p className="text-sm text-purple-400 font-semibold mt-1">
+                  {isConnected ? t("call_listening") : (lang === "ID" ? "Menunggu koneksi..." : "Waiting for connection...")}
+                </p>
+                
+                {/* Simulated sound waves */}
+                <div className="mt-6 flex gap-1 items-end justify-center h-8">
+                  <div className="w-1 bg-purple-500 rounded-full animate-[pulse_1.2s_infinite_0s] h-6"></div>
+                  <div className="w-1 bg-teal-450 rounded-full animate-[pulse_1.2s_infinite_0.15s] h-10"></div>
+                  <div className="w-1 bg-purple-500 rounded-full animate-[pulse_1.2s_infinite_0.3s] h-8"></div>
+                  <div className="w-1 bg-teal-450 rounded-full animate-[pulse_1.2s_infinite_0.45s] h-12"></div>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold font-display text-white">{partnerName || "Kakek Budi"}</h3>
-              <p className="text-sm text-purple-400 font-semibold mt-1">{t("call_listening")}</p>
-              
-              {/* Simulated sound waves */}
-              <div className="mt-6 flex gap-1 items-end justify-center h-8">
-                <div className="w-1 bg-purple-500 rounded-full animate-[pulse_1.2s_infinite_0s] h-6"></div>
-                <div className="w-1 bg-teal-450 rounded-full animate-[pulse_1.2s_infinite_0.15s] h-10"></div>
-                <div className="w-1 bg-purple-500 rounded-full animate-[pulse_1.2s_infinite_0.3s] h-8"></div>
-                <div className="w-1 bg-teal-450 rounded-full animate-[pulse_1.2s_infinite_0.45s] h-12"></div>
-              </div>
-            </div>
+            )}
             
-            <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur border border-slate-800 px-4 py-1.5 rounded-full text-xs font-bold text-slate-350">
+            <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur border border-slate-800 px-4 py-1.5 rounded-full text-xs font-bold text-slate-350 flex items-center gap-1.5">
+              {isConnected ? <Wifi className="w-3 h-3 text-emerald-400" /> : <WifiOff className="w-3 h-3 text-amber-400" />}
               {t("call_remote_elder")}
             </div>
             
@@ -447,7 +463,7 @@ export default function CallSession({ role, activeUser, partnerName, onEndCall }
 
           {/* Relawan Local View */}
           <div className="relative rounded-2xl bg-slate-950 overflow-hidden border border-slate-800 shadow-2xl flex items-center justify-center">
-            {webcamStream && !isVideoOff ? (
+            {localStream && !isVideoOff ? (
               <video
                 ref={localVideoRef}
                 autoPlay

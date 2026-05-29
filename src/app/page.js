@@ -201,7 +201,8 @@ export default function Home() {
   const [callSessionData, setCallSessionData] = useState({
     volunteerName: "",
     elderName: "",
-    role: ""
+    role: "",
+    roomId: ""
   });
   const [showDemoPanel, setShowDemoPanel] = useState(true);
 
@@ -445,7 +446,15 @@ export default function Home() {
 
   // Handler Panggilan Dimulai
   const handleStartCall = (role, volunteerName, elderName) => {
-    setCallSessionData({ role, volunteerName, elderName });
+    let roomId = `genbridge-${volunteerName}-${elderName}-${Date.now()}`.replace(/\s+/g, "-").toLowerCase();
+    try {
+      const stored = localStorage.getItem("jembatan_generasi_call_state");
+      if (stored) {
+        const state = JSON.parse(stored);
+        if (state.channelName) roomId = state.channelName;
+      }
+    } catch (e) { /* ignore */ }
+    setCallSessionData({ role, volunteerName, elderName, roomId });
     setInCall(true);
   };
 
@@ -582,6 +591,7 @@ export default function Home() {
         activeUser={callSessionData.role === "elderly" ? callSessionData.elderName : callSessionData.volunteerName}
         partnerName={callSessionData.role === "elderly" ? callSessionData.volunteerName : callSessionData.elderName}
         onEndCall={handleEndCall}
+        roomId={callSessionData.roomId}
       />
     );
   }
