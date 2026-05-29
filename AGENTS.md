@@ -3,3 +3,24 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+## Cursor Cloud specific instructions
+
+### Project overview
+
+GenBridge (Jembatan Generasi) is a fully client-side Next.js 16 app (no backend/database). It connects elderly people with young volunteers through simulated video calls. All state is managed via React state and `localStorage`.
+
+### Running the app
+
+- **Dev server**: `npm run dev` (serves on `localhost:3000`)
+- **Build**: `npm run build`
+- **Lint**: `npm run lint` (ESLint 9 flat config)
+
+### Key notes
+
+- Package manager is **npm** (lockfile: `package-lock.json`).
+- Node.js v22+ is available in the environment.
+- No environment variables or secrets are required — the app is entirely client-side.
+- Multi-tab testing: The simulated video call feature uses `localStorage` events for cross-tab communication. Open two browser tabs to test the full call flow.
+- The app uses Tailwind CSS v4 via `@tailwindcss/postcss` — there is no `tailwind.config.js`; configuration is in CSS files.
+- Next.js 16.2.6 uses Turbopack by default for both dev and build.
