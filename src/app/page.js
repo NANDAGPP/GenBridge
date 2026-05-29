@@ -597,10 +597,10 @@ export default function Home() {
             window.history.pushState({}, "", "/");
           }
         }}
-        className="fixed bottom-6 left-6 z-45 bg-white/80 backdrop-blur-md hover:bg-white border border-slate-200/80 text-slate-700 hover:text-relawan-primary font-bold text-xs py-3 px-5 rounded-full shadow-lg flex items-center gap-2 transition-all cursor-pointer"
+        className="fixed bottom-6 left-6 z-45 group bg-white/80 backdrop-blur-xl hover:bg-white border border-slate-200/60 text-slate-700 hover:text-relawan-primary font-bold text-xs py-3.5 px-5 rounded-full shadow-lg hover:shadow-xl flex items-center gap-2 transition-all duration-300 cursor-pointer hover:scale-105"
         title={t("back_to_home")}
       >
-        <ArrowLeft className="w-4 h-4 text-relawan-primary transition-transform group-hover:-translate-x-0.5" />
+        <ArrowLeft className="w-4 h-4 text-relawan-primary transition-transform duration-300 group-hover:-translate-x-1" />
         <span>{t("back_to_home")}</span>
       </button>
     );
@@ -646,79 +646,84 @@ export default function Home() {
       </title>
       <Navbar />
 
-      <section className="relative overflow-hidden py-32 px-6 md:px-12 border-b border-slate-200/60 z-10 flex items-center justify-center min-h-[90vh]">
+      <section className="relative overflow-hidden py-32 md:py-40 px-6 md:px-12 border-b border-slate-200/60 z-10 flex items-center justify-center min-h-[90vh]">
         <div className="absolute inset-0 w-full h-full -z-20 overflow-hidden">
-          <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+          <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover scale-105 animate-pulse-soft">
             <source src="/video_preview_h264.mp4" type="video/mp4" />
             <source src="/gettyimages-1999314875-640_adpp.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/70 to-slate-950/80 backdrop-blur-[1px]" />
         </div>
 
+        <div className="absolute top-10 left-10 w-32 h-32 organic-blob bg-relawan-primary/10 blur-[40px] animate-morph pointer-events-none" />
+        <div className="absolute bottom-20 right-10 w-40 h-40 organic-blob bg-lansia-primary/10 blur-[50px] animate-float-gentle pointer-events-none" />
+
         <div className="max-w-5xl mx-auto w-full text-center space-y-10 z-10 relative">
-          <div className="space-y-4">
-            <span className="bg-white/10 border border-white/20 text-slate-200 text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-sm backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="space-y-5 animate-fade-in-up">
+            <span className="bg-white/10 border border-white/20 text-slate-200 text-xs font-bold px-5 py-2.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2.5 shadow-lg backdrop-blur-xl animate-fade-in-scale">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-lg shadow-emerald-400/50" />
               <span>{t("hero_badge")}</span>
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-display text-white tracking-tight leading-tight max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-5xl lg:text-[4rem] font-black font-display text-white tracking-tight leading-[1.08] max-w-4xl mx-auto drop-shadow-2xl">
               {t("hero_title")}
             </h1>
-            <p className="text-slate-200 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-medium">
+            <p className="text-slate-200/90 text-sm md:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto font-medium opacity-0 animate-fade-in-up stagger-2">
               {t("hero_desc")}
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
+          <div className="flex flex-wrap justify-center gap-5 pt-6 opacity-0 animate-fade-in-up stagger-3">
             <button
               type="button"
               onClick={() => setActiveView("volunteer")}
-              className="bg-relawan-primary hover:bg-relawan-primary-hover text-white font-extrabold text-sm py-4 px-8 rounded-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="group relative bg-gradient-to-r from-relawan-primary to-indigo-500 hover:from-relawan-primary-hover hover:to-indigo-600 text-white font-extrabold text-sm py-4.5 px-9 rounded-2xl shadow-xl shadow-relawan-primary/25 transition-all duration-300 hover:scale-[1.04] hover:shadow-2xl hover:shadow-relawan-primary/30 active:scale-[0.97] cursor-pointer"
             >
-              {t("hero_cta_volunteer")}
+              <span className="relative z-10">{t("hero_cta_volunteer")}</span>
+              <div className="absolute inset-0 rounded-2xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
             <button
               type="button"
               onClick={() => setActiveView("elderly")}
-              className="bg-lansia-primary hover:bg-lansia-primary-hover text-white font-extrabold text-sm py-4 px-8 rounded-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="group relative bg-gradient-to-r from-lansia-primary to-orange-500 hover:from-lansia-primary-hover hover:to-orange-600 text-white font-extrabold text-sm py-4.5 px-9 rounded-2xl shadow-xl shadow-lansia-primary/25 transition-all duration-300 hover:scale-[1.04] hover:shadow-2xl hover:shadow-lansia-primary/30 active:scale-[0.97] cursor-pointer"
             >
-              {t("hero_cta_elderly")}
+              <span className="relative z-10">{t("hero_cta_elderly")}</span>
+              <div className="absolute inset-0 rounded-2xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
           </div>
 
-          <div className="bg-slate-950/75 border border-white/10 backdrop-blur-md shadow-2xl rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-left">
-            <div className="flex items-center gap-4 px-4 py-2 sm:py-0">
-              <div className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 flex-shrink-0">
+          <div className="opacity-0 animate-fade-in-up stagger-4 bg-slate-950/60 border border-white/10 backdrop-blur-xl shadow-2xl rounded-[2rem] p-7 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 text-left">
+            <div className="flex items-center gap-4 px-4 py-3 sm:py-0 rounded-2xl transition-all duration-300 hover:bg-white/5">
+              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 border border-orange-500/20 flex items-center justify-center text-orange-400 flex-shrink-0 transition-transform duration-300 hover:scale-110 hover:rotate-[-3deg]">
                 <MessageSquare className="w-6 h-6" />
               </div>
               <div>
                 <p className="text-2xl font-black text-white leading-none">1,400+</p>
-                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1">{t("stats_minutes")}</p>
+                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1.5">{t("stats_minutes")}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 px-4 py-2 sm:py-0">
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 flex-shrink-0">
+            <div className="flex items-center gap-4 px-4 py-3 sm:py-0 rounded-2xl transition-all duration-300 hover:bg-white/5 sm:border-l sm:border-white/10 sm:pl-6">
+              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 border border-rose-500/20 flex items-center justify-center text-rose-400 flex-shrink-0 transition-transform duration-300 hover:scale-110 hover:rotate-[-3deg]">
                 <Heart className="w-6 h-6 fill-rose-500/10" />
               </div>
               <div>
                 <p className="text-2xl font-black text-white leading-none">98%</p>
-                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1">{t("stats_happiness")}</p>
+                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1.5">{t("stats_happiness")}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 px-4 py-2 sm:py-0">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
+            <div className="flex items-center gap-4 px-4 py-3 sm:py-0 rounded-2xl transition-all duration-300 hover:bg-white/5 sm:border-l sm:border-white/10 sm:pl-6">
+              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0 transition-transform duration-300 hover:scale-110 hover:rotate-[-3deg]">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
                 <p className="text-2xl font-black text-emerald-400 leading-none">100%</p>
-                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1">{t("stats_verified")}</p>
+                <p className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider mt-1.5">{t("stats_verified")}</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6 md:px-12 border-b border-slate-200/50 relative z-10 bg-slate-50/40">
+      <section className="py-20 md:py-28 px-6 md:px-12 border-b border-slate-200/30 relative z-10 bg-gradient-to-b from-slate-50/40 to-white/60">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="text-left space-y-2">
@@ -860,88 +865,96 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="cara-kerja" className="py-20 px-6 md:px-12 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="font-display font-black text-3xl md:text-4xl text-slate-950">{t("roles_title")}</h2>
-          <p className="text-slate-500 text-sm mt-3 font-semibold">{t("roles_subtitle")}</p>
+      <section id="cara-kerja" className="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto w-full relative">
+        <div className="absolute top-20 left-0 w-64 h-64 organic-blob bg-lansia-primary/4 blur-[80px] pointer-events-none animate-float-gentle" />
+        <div className="absolute bottom-20 right-0 w-64 h-64 organic-blob bg-relawan-primary/4 blur-[80px] pointer-events-none animate-morph" />
+        <div className="text-center max-w-2xl mx-auto mb-16 relative">
+          <h2 className="font-display font-black text-3xl md:text-4xl lg:text-5xl text-slate-950 leading-tight">{t("roles_title")}</h2>
+          <p className="text-slate-500 text-sm md:text-base mt-4 font-semibold">{t("roles_subtitle")}</p>
+          <div className="w-16 h-1 bg-gradient-to-r from-lansia-primary to-relawan-primary mx-auto mt-6 rounded-full" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-          <div className="bg-amber-50/20 hover:bg-amber-50/50 rounded-[2.5rem] border-2 border-orange-200/50 hover:border-lansia-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-5xl mx-auto">
+          <div className="relative bg-gradient-to-br from-amber-50/40 via-white to-orange-50/30 hover:from-amber-50/70 hover:via-white hover:to-orange-50/50 rounded-[2.5rem] border-2 border-orange-200/40 hover:border-lansia-primary/60 p-8 md:p-10 shadow-lg hover:shadow-2xl hover:shadow-lansia-primary/10 transition-all duration-500 flex flex-col justify-between group hover:-translate-y-2">
+            <div className="absolute top-6 right-6 w-20 h-20 organic-blob bg-lansia-primary/5 blur-[20px] pointer-events-none group-hover:bg-lansia-primary/10 transition-all duration-500" />
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-grad-lansia flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">👵</div>
+              <div className="w-16 h-16 rounded-2xl bg-grad-lansia flex items-center justify-center text-white text-3xl shadow-lg shadow-lansia-primary/20 group-hover:scale-110 group-hover:rotate-[-5deg] transition-all duration-500 mb-6">👵</div>
               <h3 className="text-2xl md:text-3xl font-black font-display text-orange-950">{t("role_elder_title")}</h3>
               <p className="text-slate-700 font-semibold text-base mt-4 leading-relaxed">{t("role_elder_desc")}</p>
-              <ul className="mt-6 space-y-2.5 text-slate-600 text-sm font-medium">
-                <li className="flex items-center gap-2"><span className="text-lansia-primary font-bold">✓</span>{t("role_elder_f1")}</li>
-                <li className="flex items-center gap-2"><span className="text-lansia-primary font-bold">✓</span>{t("role_elder_f2")}</li>
-                <li className="flex items-center gap-2"><span className="text-lansia-primary font-bold">✓</span>{t("role_elder_f3")}</li>
+              <ul className="mt-6 space-y-3 text-slate-600 text-sm font-medium">
+                <li className="flex items-center gap-3"><span className="w-6 h-6 rounded-lg bg-lansia-primary/10 flex items-center justify-center text-lansia-primary font-bold text-xs">✓</span>{t("role_elder_f1")}</li>
+                <li className="flex items-center gap-3"><span className="w-6 h-6 rounded-lg bg-lansia-primary/10 flex items-center justify-center text-lansia-primary font-bold text-xs">✓</span>{t("role_elder_f2")}</li>
+                <li className="flex items-center gap-3"><span className="w-6 h-6 rounded-lg bg-lansia-primary/10 flex items-center justify-center text-lansia-primary font-bold text-xs">✓</span>{t("role_elder_f3")}</li>
               </ul>
             </div>
-            <button type="button" onClick={() => setActiveView("elderly")} className="mt-8 w-full bg-lansia-primary hover:bg-lansia-primary-hover text-white font-black text-lg py-4 rounded-2xl shadow-lg transition-all cursor-pointer">
+            <button type="button" onClick={() => setActiveView("elderly")} className="mt-8 w-full btn-lansia font-black text-lg py-4.5 rounded-2xl cursor-pointer group-hover:shadow-xl group-hover:shadow-lansia-primary/20 transition-all duration-300">
               {t("role_elder_cta")} →
             </button>
           </div>
-          <div className="bg-slate-50 hover:bg-slate-100/50 rounded-[2.5rem] border-2 border-slate-200 hover:border-relawan-primary p-8 md:p-10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div className="relative bg-gradient-to-br from-slate-50/60 via-white to-indigo-50/30 hover:from-indigo-50/40 hover:via-white hover:to-purple-50/30 rounded-[2.5rem] border-2 border-slate-200/60 hover:border-relawan-primary/50 p-8 md:p-10 shadow-lg hover:shadow-2xl hover:shadow-relawan-primary/10 transition-all duration-500 flex flex-col justify-between group hover:-translate-y-2">
+            <div className="absolute top-6 right-6 w-20 h-20 organic-blob bg-relawan-primary/5 blur-[20px] pointer-events-none group-hover:bg-relawan-primary/10 transition-all duration-500" />
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-grad-relawan flex items-center justify-center text-white text-3xl shadow-md group-hover:scale-105 transition-transform mb-6">🚀</div>
+              <div className="w-16 h-16 rounded-2xl bg-grad-relawan flex items-center justify-center text-white text-3xl shadow-lg shadow-relawan-primary/20 group-hover:scale-110 group-hover:rotate-[5deg] transition-all duration-500 mb-6">🚀</div>
               <h3 className="text-2xl md:text-3xl font-black font-display text-slate-900">{t("role_volunteer_title")}</h3>
               <p className="text-slate-700 font-semibold text-base mt-4 leading-relaxed">{t("role_volunteer_desc")}</p>
-              <ul className="mt-6 space-y-2.5 text-slate-600 text-sm font-medium">
-                <li className="flex items-center gap-2"><span className="text-relawan-primary font-bold">✓</span>{t("role_volunteer_f1")}</li>
-                <li className="flex items-center gap-2"><span className="text-relawan-primary font-bold">✓</span>{t("role_volunteer_f2")}</li>
-                <li className="flex items-center gap-2"><span className="text-relawan-primary font-bold">✓</span>{t("role_volunteer_f3")}</li>
+              <ul className="mt-6 space-y-3 text-slate-600 text-sm font-medium">
+                <li className="flex items-center gap-3"><span className="w-6 h-6 rounded-lg bg-relawan-primary/10 flex items-center justify-center text-relawan-primary font-bold text-xs">✓</span>{t("role_volunteer_f1")}</li>
+                <li className="flex items-center gap-3"><span className="w-6 h-6 rounded-lg bg-relawan-primary/10 flex items-center justify-center text-relawan-primary font-bold text-xs">✓</span>{t("role_volunteer_f2")}</li>
+                <li className="flex items-center gap-3"><span className="w-6 h-6 rounded-lg bg-relawan-primary/10 flex items-center justify-center text-relawan-primary font-bold text-xs">✓</span>{t("role_volunteer_f3")}</li>
               </ul>
             </div>
-            <button type="button" onClick={() => setActiveView("volunteer")} className="mt-8 w-full bg-relawan-primary hover:bg-relawan-primary-hover text-white font-black text-lg py-4 rounded-2xl shadow-lg transition-all cursor-pointer">
+            <button type="button" onClick={() => setActiveView("volunteer")} className="mt-8 w-full btn-primary font-black text-lg py-4.5 rounded-2xl cursor-pointer group-hover:shadow-xl group-hover:shadow-relawan-primary/20 transition-all duration-300">
               {t("role_volunteer_cta")} →
             </button>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16 px-6 md:px-12 border-t border-b border-slate-200">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-relawan-primary/10 border border-relawan-primary/20 flex items-center justify-center text-relawan-primary flex-shrink-0">
+      <div className="section-divider" />
+      <section className="bg-gradient-to-r from-white via-slate-50/80 to-white py-16 md:py-20 px-6 md:px-12">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          <div className="flex gap-4 p-5 rounded-2xl hover:bg-relawan-primary/3 transition-all duration-300 group">
+            <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-relawan-primary/15 to-relawan-primary/5 border border-relawan-primary/15 flex items-center justify-center text-relawan-primary flex-shrink-0 group-hover:scale-110 group-hover:rotate-[-5deg] transition-all duration-500">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
               <h4 className="font-extrabold text-slate-900 text-base">{t("trust_ktp_title")}</h4>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_ktp_desc")}</p>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{t("trust_ktp_desc")}</p>
             </div>
           </div>
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 flex-shrink-0">
+          <div className="flex gap-4 p-5 rounded-2xl hover:bg-amber-50/50 transition-all duration-300 group">
+            <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-700 flex-shrink-0 group-hover:scale-110 group-hover:rotate-[-5deg] transition-all duration-500">
               <Smile className="w-6 h-6" />
             </div>
             <div>
               <h4 className="font-extrabold text-slate-900 text-base">{t("trust_mood_title")}</h4>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_mood_desc")}</p>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{t("trust_mood_desc")}</p>
             </div>
           </div>
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
+          <div className="flex gap-4 p-5 rounded-2xl hover:bg-emerald-50/50 transition-all duration-300 group">
+            <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-600 flex-shrink-0 group-hover:scale-110 group-hover:rotate-[-5deg] transition-all duration-500">
               <HeartHandshake className="w-6 h-6" />
             </div>
             <div>
               <h4 className="font-extrabold text-slate-900 text-base">{t("trust_csr_title")}</h4>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t("trust_csr_desc")}</p>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{t("trust_csr_desc")}</p>
             </div>
           </div>
         </div>
       </section>
+      <div className="section-divider" />
 
-      <section className="py-20 px-6 md:px-12 bg-white/70 border-b border-slate-200/50 relative overflow-hidden">
-        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[500px] h-[250px] rounded-full bg-purple-500/5 blur-[120px] -z-10" />
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="bg-purple-100 border border-purple-200 text-purple-700 text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block">
+      <section className="py-24 md:py-32 px-6 md:px-12 bg-gradient-to-b from-white/70 via-slate-50/50 to-white/70 border-b border-slate-200/30 relative overflow-hidden">
+        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[600px] h-[300px] organic-blob bg-purple-500/5 blur-[120px] -z-10 animate-morph" />
+        <div className="absolute bottom-0 left-[10%] w-[200px] h-[200px] organic-blob bg-relawan-primary/4 blur-[80px] -z-10 animate-float-gentle" />
+        <div className="max-w-7xl mx-auto space-y-14">
+          <div className="text-center max-w-2xl mx-auto space-y-4">
+            <span className="bg-purple-100/80 border border-purple-200/60 text-purple-700 text-[10px] font-black px-4 py-2 rounded-full uppercase tracking-wider inline-block shadow-sm">
               {lang === "ID" ? "Krisis Global Real-Time" : "Real-Time Global Crisis"}
             </span>
-            <h2 className="font-display font-black text-3xl md:text-4xl text-slate-900 leading-tight">
+            <h2 className="font-display font-black text-3xl md:text-4xl lg:text-[2.75rem] text-slate-900 leading-tight">
               {lang === "ID" ? "Fakta Internasional: Kesehatan Mental & Kesepian" : "International Facts: Mental Health & Loneliness"}
             </h2>
-            <p className="text-slate-500 text-sm font-semibold max-w-lg mx-auto leading-relaxed">
+            <p className="text-slate-500 text-sm md:text-base font-semibold max-w-lg mx-auto leading-relaxed">
               {lang === "ID"
                 ? "Isolasi sosial lansia dan beban mental generasi muda merupakan krisis global tersembunyi yang saling membutuhkan penyembuhan."
                 : "Elderly social isolation and youth mental burden are hidden global crises that mutually require healing."}
@@ -952,30 +965,31 @@ export default function Home() {
               { pct: "25", color: "text-lansia-primary", title: lang === "ID" ? "Kesepian Akut Lansia" : "Elderly Acute Loneliness", desc: lang === "ID" ? "Laporan WHO: 1 dari 4 orang tua secara global hidup terisolasi secara sosial." : "WHO reports: 1 in 4 seniors globally live socially isolated.", src: "WHO" },
               { pct: "72", color: "text-indigo-600", title: lang === "ID" ? "Stres & Burnout Pemuda" : "Youth Stress & Burnout", desc: lang === "ID" ? "72% mahasiswa melaporkan kecemasan tinggi dan kelelahan mental konstan." : "72% of students report high anxiety and constant burnout.", src: "Harvard Health & CDC" },
               { pct: "100", color: "text-emerald-600", title: lang === "ID" ? "Kekuatan Mentorship Dua Arah" : "Two-Way Mentorship Impact", desc: lang === "ID" ? "Interaksi lintas generasi menurunkan depresi lansia dan memperkuat ketahanan emosional pemuda." : "Intergenerational interaction reduces senior depression and builds youth resilience.", src: "Journal of Social Medicine", check: true },
-            ].map((c) => (
-              <div key={c.title} className="bg-white/80 border border-slate-200/80 rounded-3xl p-8 hover:shadow-md transition-all flex flex-col items-center text-center space-y-6">
-                <div className="relative w-24 h-24 flex items-center justify-center">
+            ].map((c, idx) => (
+              <div key={c.title} className={`bg-white/90 backdrop-blur-sm border border-slate-200/60 rounded-[2rem] p-8 md:p-9 hover:shadow-xl hover:shadow-purple-500/5 hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center space-y-6 group stagger-${idx + 1}`}>
+                <div className="relative w-24 h-24 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                   {!c.check ? (
                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                      <path className="text-slate-100" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                      <path className={c.color} strokeDasharray={`${c.pct}, 100`} strokeWidth="3.2" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path className="text-slate-100" strokeWidth="2.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path className={c.color} strokeDasharray={`${c.pct}, 100`} strokeWidth="3" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" style={{ transition: 'stroke-dasharray 1s ease' }} />
                     </svg>
                   ) : null}
                   <div className={`absolute font-black text-2xl text-slate-800 ${c.check ? c.color : ""}`}>{c.check ? "✓" : `${c.pct}%`}</div>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <h4 className="font-extrabold text-slate-900 text-base">{c.title}</h4>
                   <p className="text-xs text-slate-500 leading-relaxed font-semibold">{c.desc}</p>
                 </div>
-                <span className="text-[10px] text-slate-400 font-extrabold tracking-wide uppercase">Sumber: {c.src}</span>
+                <span className="text-[10px] text-slate-400 font-extrabold tracking-wide uppercase bg-slate-50 px-3 py-1 rounded-full">Sumber: {c.src}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="saran" className="py-20 px-6 md:px-12 bg-slate-100 border-b border-slate-200">
-        <div className="max-w-4xl mx-auto bg-white rounded-[2.5rem] border border-slate-200 p-8 md:p-12 shadow-md">
+      <section id="saran" className="py-24 md:py-28 px-6 md:px-12 bg-gradient-to-b from-slate-100/80 to-slate-50/60 border-b border-slate-200/30 relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-40 h-40 organic-blob bg-relawan-primary/4 blur-[60px] pointer-events-none animate-float-gentle" />
+        <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-sm rounded-[2.5rem] border border-slate-200/60 p-8 md:p-12 shadow-xl shadow-slate-200/50 hover:shadow-2xl transition-shadow duration-500">
           <div className="text-center max-w-xl mx-auto mb-8">
             <span className="bg-relawan-primary/10 border border-relawan-primary/20 text-relawan-primary text-[10px] font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider">{t("saran_badge")}</span>
             <h2 className="font-display font-black text-2xl md:text-3xl text-slate-900 mt-4">{t("saran_title")}</h2>
@@ -1036,38 +1050,45 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="isu" className="bg-slate-950 text-white py-20 px-6 md:px-12 text-center border-b border-slate-900">
-        <div className="max-w-4xl mx-auto">
-          <Heart className="w-12 h-12 text-rose-500 fill-rose-500 mx-auto" />
-          <h2 className="text-3xl md:text-4xl font-extrabold font-display mt-4">{t("mission_title")}</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-lansia-primary to-relawan-primary mx-auto mt-4 rounded-full" />
-          <p className="text-slate-400 mt-8 text-base md:text-lg leading-relaxed">{t("mission_desc")}</p>
-          <p className="text-relawan-primary font-black mt-6 text-lg md:text-xl italic">{t("mission_quote")}</p>
+      <section id="isu" className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white py-24 md:py-32 px-6 md:px-12 text-center border-b border-slate-900 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-[20%] left-[10%] w-60 h-60 organic-blob bg-relawan-primary/5 blur-[80px] animate-float-1" />
+          <div className="absolute bottom-[10%] right-[15%] w-48 h-48 organic-blob bg-lansia-primary/5 blur-[60px] animate-float-2" />
+        </div>
+        <div className="max-w-4xl mx-auto relative">
+          <div className="w-16 h-16 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto mb-6 animate-pulse-soft">
+            <Heart className="w-8 h-8 text-rose-500 fill-rose-500" />
+          </div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold font-display">{t("mission_title")}</h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-lansia-primary via-purple-500 to-relawan-primary mx-auto mt-6 rounded-full" />
+          <p className="text-slate-300/90 mt-8 text-base md:text-lg leading-relaxed max-w-3xl mx-auto">{t("mission_desc")}</p>
+          <p className="text-transparent bg-clip-text bg-gradient-to-r from-relawan-primary to-indigo-400 font-black mt-8 text-lg md:text-xl italic">{t("mission_quote")}</p>
         </div>
       </section>
 
-      <footer className="bg-slate-950 text-slate-600 text-center py-8 text-sm font-semibold border-t border-slate-900">
+      <footer className="bg-slate-950 text-slate-500 text-center py-10 text-sm font-semibold border-t border-slate-800/50 relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-px bg-gradient-to-r from-transparent via-relawan-primary/30 to-transparent" />
         {t("footer_text")}
       </footer>
 
       {showDemoPanel && (
-        <div className="fixed bottom-6 right-6 z-40 bg-slate-950/90 backdrop-blur-md border border-slate-800 rounded-3xl p-5 shadow-2xl max-w-sm text-white">
-          <div className="flex items-center justify-between gap-6 border-b border-slate-800 pb-2 mb-3">
-            <span className="font-extrabold text-xs text-relawan-primary flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-amber-400" />
+        <div className="fixed bottom-6 right-6 z-40 bg-slate-950/90 backdrop-blur-xl border border-slate-700/50 rounded-[1.75rem] p-5 shadow-2xl shadow-black/20 max-w-sm text-white animate-fade-in-scale">
+          <div className="flex items-center justify-between gap-6 border-b border-slate-800/60 pb-3 mb-3">
+            <span className="font-extrabold text-xs text-relawan-primary flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-400 animate-wiggle" />
               {t("simulation_panel")}
             </span>
-            <button type="button" onClick={() => setShowDemoPanel(false)} className="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded cursor-pointer font-bold">Tutup</button>
+            <button type="button" onClick={() => setShowDemoPanel(false)} className="text-[10px] bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-slate-200 px-2.5 py-1 rounded-lg cursor-pointer font-bold transition-all duration-200">Tutup</button>
           </div>
           <p className="text-[10px] text-slate-400 leading-relaxed mb-4">{t("simulation_desc")}</p>
-          <div className="flex flex-col gap-2">
-            <button type="button" onClick={() => { setActiveView("elderly"); setInCall(false); }} className="w-full text-xs text-left font-bold bg-lansia-primary/20 text-lansia-primary border border-lansia-primary/30 hover:bg-lansia-primary/30 py-2.5 px-3 rounded-lg flex items-center justify-between cursor-pointer">
-              <span>{t("sim_mode_elder")}</span><span>👵</span>
+          <div className="flex flex-col gap-2.5">
+            <button type="button" onClick={() => { setActiveView("elderly"); setInCall(false); }} className="w-full text-xs text-left font-bold bg-lansia-primary/15 text-lansia-primary border border-lansia-primary/25 hover:bg-lansia-primary/25 hover:border-lansia-primary/40 py-3 px-4 rounded-xl flex items-center justify-between cursor-pointer transition-all duration-300 hover:translate-x-1">
+              <span>{t("sim_mode_elder")}</span><span className="text-lg">👵</span>
             </button>
-            <button type="button" onClick={() => { setActiveView("volunteer"); setInCall(false); }} className="w-full text-xs text-left font-bold bg-relawan-primary/20 text-relawan-primary border border-relawan-primary/30 hover:bg-relawan-primary/30 py-2.5 px-3 rounded-lg flex items-center justify-between cursor-pointer">
-              <span>{t("sim_mode_volunteer")}</span><span>🚀</span>
+            <button type="button" onClick={() => { setActiveView("volunteer"); setInCall(false); }} className="w-full text-xs text-left font-bold bg-relawan-primary/15 text-relawan-primary border border-relawan-primary/25 hover:bg-relawan-primary/25 hover:border-relawan-primary/40 py-3 px-4 rounded-xl flex items-center justify-between cursor-pointer transition-all duration-300 hover:translate-x-1">
+              <span>{t("sim_mode_volunteer")}</span><span className="text-lg">🚀</span>
             </button>
-            <button type="button" onClick={handleResetDemo} className="w-full text-xs text-left font-bold bg-lansia-red/20 text-lansia-red border border-lansia-red/30 hover:bg-lansia-red/30 py-2.5 px-3 rounded-lg flex items-center gap-2 cursor-pointer">
+            <button type="button" onClick={handleResetDemo} className="w-full text-xs text-left font-bold bg-lansia-red/15 text-lansia-red border border-lansia-red/25 hover:bg-lansia-red/25 hover:border-lansia-red/40 py-3 px-4 rounded-xl flex items-center gap-2 cursor-pointer transition-all duration-300">
               <RefreshCw className="w-3.5 h-3.5" />
               <span>{t("sim_reset")}</span>
             </button>
@@ -1075,7 +1096,8 @@ export default function Home() {
         </div>
       )}
       {!showDemoPanel && (
-        <button type="button" onClick={() => setShowDemoPanel(true)} className="fixed bottom-6 right-6 z-40 bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold text-xs py-3 px-5 rounded-full shadow-xl flex items-center gap-2 border border-relawan-primary/50 cursor-pointer">
+        <button type="button" onClick={() => setShowDemoPanel(true)} className="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-relawan-primary to-indigo-500 hover:from-relawan-primary-hover hover:to-indigo-600 text-white font-bold text-xs py-3.5 px-6 rounded-full shadow-xl shadow-relawan-primary/25 hover:shadow-2xl hover:shadow-relawan-primary/35 hover:scale-105 flex items-center gap-2 border border-white/10 cursor-pointer transition-all duration-300">
+          <Sparkles className="w-3.5 h-3.5" />
           <span>Panel Kontrol Simulasi</span>
         </button>
       )}

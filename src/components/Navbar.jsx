@@ -46,9 +46,9 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="border-b border-slate-200/80 bg-white/70 backdrop-blur sticky top-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between">
+    <header className="border-b border-slate-200/50 bg-white/60 backdrop-blur-xl sticky top-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between transition-all duration-500 hover:bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
       <Link href="/" className="flex items-center gap-3 group select-none">
-        <div className="relative w-11 h-7 flex items-center justify-center transition-transform group-hover:scale-105 duration-300">
+        <div className="relative w-11 h-7 flex items-center justify-center transition-all group-hover:scale-110 group-hover:rotate-[-2deg] duration-500 ease-out">
           <svg className="w-full h-full" viewBox="0 0 44 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -72,16 +72,19 @@ export default function Navbar() {
         </div>
       </Link>
 
-      <nav className="hidden xl:flex items-center gap-6 font-semibold text-sm text-slate-600">
+      <nav className="hidden xl:flex items-center gap-1 font-semibold text-sm text-slate-600">
         {navLinks.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className={`hover:text-relawan-primary transition-colors py-1 ${
-              isActive(link.href) ? "text-relawan-primary font-bold border-b-2 border-relawan-primary" : ""
+            className={`relative px-3.5 py-2 rounded-lg transition-all duration-300 hover:text-relawan-primary hover:bg-relawan-primary/5 ${
+              isActive(link.href) ? "text-relawan-primary font-bold bg-relawan-primary/8" : ""
             }`}
           >
             {link.label}
+            {isActive(link.href) && (
+              <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 bg-relawan-primary rounded-full" />
+            )}
           </Link>
         ))}
       </nav>
@@ -127,7 +130,7 @@ export default function Navbar() {
 
         <Link
           href="/?role=volunteer"
-          className="hidden lg:flex bg-relawan-primary hover:bg-relawan-primary-hover text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all shadow-md shadow-relawan-primary/20 items-center gap-1.5"
+          className="hidden lg:flex bg-gradient-to-r from-relawan-primary to-indigo-500 hover:from-relawan-primary-hover hover:to-indigo-600 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all duration-300 shadow-md shadow-relawan-primary/25 hover:shadow-lg hover:shadow-relawan-primary/30 hover:scale-105 items-center gap-1.5"
         >
           <Heart className="w-3.5 h-3.5 fill-white text-relawan-primary/20" />
           <span>{t("join_volunteer")}</span>
